@@ -60,6 +60,11 @@ p{margin:0 0 1em}
 nav.toc{max-width:1080px;margin:0 auto;padding:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 nav.toc a{font:13px var(--mono);text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
 nav.toc a:hover{border-color:var(--light);color:var(--light)}
+nav.toc a.hub{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-color:var(--dim);color:var(--light);font-weight:700;flex-basis:100%;justify-content:center;max-width:230px}
+nav.toc a.hub svg{width:17px;height:17px;flex:none}
+nav.toc .brk{flex-basis:100%;height:0}
+footer a.hub{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--text);font-family:var(--mono)}
+footer a.hub:hover{color:var(--light)}
 
 section{max-width:1080px;margin:0 auto;padding:44px 18px 10px}
 .sec-no{font:12px var(--mono);color:var(--dim);letter-spacing:.08em;margin-bottom:4px}
@@ -206,6 +211,8 @@ footer{border-top:1px solid var(--line);padding:22px 18px 40px;text-align:center
 </header>
 
 <nav class="toc" aria-label="차례">
+  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V3h9v15"/><path d="M2 18h16"/><path d="M13 5l3 1v12"/><circle cx="10.4" cy="10.5" r=".7" fill="currentColor"/></svg>다른 이야기 보기</a>
+  <span class="brk" aria-hidden="true"></span>
   <a href="#world">공고</a><a href="#history">배경</a><a href="#words">이 구역의 말</a><a href="#ads">고용주</a><a href="#places">다니실 곳</a><a href="#people">사람들</a><a href="#numbers">상태창 수치</a><a href="#work">일</a><a href="#apply">지원</a>
 </nav>
 
@@ -383,7 +390,7 @@ footer{border-top:1px solid var(--line);padding:22px 18px 40px;text-align:center
 </section>
 </div>
 
-<footer>본 안내문은 가상의 이야기를 소개합니다. 등장하는 지역, 발전소, 기업, 기관, 사건, 인물은 지어낸 것이며 실제 원자력발전소, 지진, 기업, 단체와 관계가 없습니다.</footer>
+<footer>본 안내문은 가상의 이야기를 소개합니다. 등장하는 지역, 발전소, 기업, 기관, 사건, 인물은 지어낸 것이며 실제 원자력발전소, 지진, 기업, 단체와 관계가 없습니다.<br><a class="hub" href="https://quinnlee2001.github.io/">같은 제작자의 다른 이야기 보기 →</a></footer>
 
 <script>
 (function(){
