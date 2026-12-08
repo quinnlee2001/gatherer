@@ -109,6 +109,7 @@ dl.words dd{margin:2px 0 0;font-size:14px}
 .place .d{font:12px var(--mono);color:var(--dim)}
 .place h4{font-size:16px;margin:1px 0 4px}
 .place p{margin:0;font-size:14.5px}
+.place .shot{display:block;width:100%;aspect-ratio:5/1;object-fit:cover;border-radius:6px;margin:4px 0 10px;background:#111}
 
 /* 사람들 */
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
@@ -311,13 +312,13 @@ body{text-align:justify}
   <div class="sec-no">05 · 다니실 곳</div>
   <h2>바깥에서 안쪽으로 <small>깊을수록 비싸고 위험합니다</small></h2>
   <div class="depth">
-    <div class="place"><span class="d">바깥</span><h4>경계 밖 읍내</h4><p>경계에서 4킬로미터. 모텔, 철물점, 버스 터미널, 소송연대 사무실. 이야기는 이 읍내의 모텔 방에서 시작한다</p></div>
-    <div class="place"><span class="d">바깥</span><h4>군 경계 고물상</h4><p>겉보기엔 그냥 고물상이다. 새벽 마당에 짐꾼들이 모이고, 거래가 끝나면 차를 한 잔 내준다</p></div>
-    <div class="place"><span class="d">울타리</span><h4>초소와 투광등</h4><p>3번 초소, 수습원 전진 기지와 제염실. 밤마다 산등성이를 따라 하얀 불이 이어진다. 어딘가에 구멍이 있다</p></div>
-    <div class="place"><span class="d">첫째 고개</span><h4>쉼터</h4><p>모닥불과 장작더미. 허풍과 농담이 여기서 난다. 휴대폰은 여기까지 터진다</p></div>
-    <div class="place"><span class="d">둘째 고개</span><h4>남은말</h4><p>떠나지 않은 주민 몇십 명의 마을. 빈집마다 떠난 이웃들의 위패와 사진이 남아 있다. 외지인은 이장의 허락을 받아야 묵는다</p></div>
-    <div class="place"><span class="d">둘째 고개</span><h4>보건지소 제단</h4><p>언덕 위 무너진 보건지소. 땅울림회의 순례가 여기서 멈춘다</p></div>
-    <div class="place"><span class="d">셋째 고개 너머</span><h4>솔목 원자력발전소</h4><p>반쯤 무너진 1·2호기. 고장 난 자리가 가장 촘촘하고 계측기가 쉬지 않는다. 지상의 현장 사무소에는 7년 전 서류가 흩어져 있다. 지하 2층은 계단이 반쯤 막히고 물이 찼다. 수습원도 잘 안 들어간다</p></div>
+    <div class="place"><span class="d">바깥</span><img class="shot" src="images/places/town.webp" alt="밤의 작은 읍내와 모텔 불빛" loading="lazy" width="960" height="192"><h4>경계 밖 읍내</h4><p>경계에서 4킬로미터. 모텔, 철물점, 버스 터미널, 소송연대 사무실. 이야기는 이 읍내의 모텔 방에서 시작한다</p></div>
+    <div class="place"><span class="d">바깥</span><img class="shot" src="images/places/scrapyard.webp" alt="해 질 녘 고철 더미가 쌓인 고물상 마당" loading="lazy" width="960" height="192"><h4>군 경계 고물상</h4><p>겉보기엔 그냥 고물상이다. 새벽 마당에 짐꾼들이 모이고, 거래가 끝나면 차를 한 잔 내준다</p></div>
+    <div class="place"><span class="d">울타리</span><img class="shot" src="images/places/fence.webp" alt="산을 가로지르는 철조망과 투광등, 초소 하나" loading="lazy" width="960" height="192"><h4>초소와 투광등</h4><p>3번 초소, 수습원 전진 기지와 제염실. 밤마다 산등성이를 따라 하얀 불이 이어진다. 어딘가에 구멍이 있다</p></div>
+    <div class="place"><span class="d">첫째 고개</span><img class="shot" src="images/places/shelter.webp" alt="고갯마루의 무너진 휴게소 터와 모닥불" loading="lazy" width="960" height="192"><h4>쉼터</h4><p>모닥불과 장작더미. 허풍과 농담이 여기서 난다. 휴대폰은 여기까지 터진다</p></div>
+    <div class="place"><span class="d">둘째 고개</span><img class="shot" src="images/places/namunmal.webp" alt="고개 아래 낮은 집들과 밭" loading="lazy" width="960" height="192"><h4>남은말</h4><p>떠나지 않은 주민 몇십 명의 마을. 빈집마다 떠난 이웃들의 위패와 사진이 남아 있다. 외지인은 이장의 허락을 받아야 묵는다</p></div>
+    <div class="place"><span class="d">둘째 고개</span><img class="shot" src="images/places/altar.webp" alt="언덕 위 무너진 작은 건물과 촛불" loading="lazy" width="960" height="192"><h4>보건지소 제단</h4><p>언덕 위 무너진 보건지소. 땅울림회의 순례가 여기서 멈춘다</p></div>
+    <div class="place"><span class="d">셋째 고개 너머</span><img class="shot" src="images/places/plant.webp" alt="회색 하늘 아래 반쯤 무너진 발전소와 냉각탑" loading="lazy" width="960" height="192"><h4>솔목 원자력발전소</h4><p>반쯤 무너진 1·2호기. 고장 난 자리가 가장 촘촘하고 계측기가 쉬지 않는다. 지상의 현장 사무소에는 7년 전 서류가 흩어져 있다. 지하 2층은 계단이 반쯤 막히고 물이 찼다. 수습원도 잘 안 들어간다</p></div>
   </div>
 </section>
 
