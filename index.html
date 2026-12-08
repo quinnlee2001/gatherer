@@ -116,7 +116,14 @@ dl.words dd{margin:2px 0 0;font-size:14px}
 .filters button[aria-pressed="true"]{background:var(--light);color:#0a0d11;border-color:var(--light);font-weight:700}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .person{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c,var(--dim));border-radius:10px;padding:0 0 14px;overflow:hidden}
-.person .ph{height:120px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#11151c 0 10px,#141922 10px 20px);color:#4a5361;font:12px var(--mono);border-bottom:1px solid var(--line)}
+.person .ph{display:block;aspect-ratio:1216/832;background:#11151c;border-bottom:1px solid var(--line);overflow:hidden}
+.person .ph img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.person .ph:hover img,.person .ph:focus-visible img{transform:scale(1.03)}
+.ladder{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:16px 0 8px;justify-content:center;text-align:center}
+.ladder li{flex:1 1 64px;max-width:92px;border:1px solid var(--line);border-radius:8px;padding:8px 4px;font:13px var(--mono);background:var(--panel);color:var(--text)}
+.ladder b{display:block;font-size:24px;line-height:1.3;font-weight:normal}
+.keyline{text-align:center;font-size:15px;color:var(--light)}
+.keyline b{font-weight:normal;margin-right:6px}
 .person .in{padding:12px 14px 0}
 .person .fac{font:12px var(--mono);color:var(--c,var(--dim))}
 .person h4{font-size:17px;margin:1px 0 2px}
@@ -211,7 +218,7 @@ body{text-align:justify}
 
 <nav class="toc" aria-label="차례">
   <div class="toc-in">
-    <a href="#world">공고</a><a href="#history">배경</a><a href="#words">이 구역의 말</a><a href="#ads">고용주</a><a href="#places">다니실 곳</a><a href="#people">사람들</a><a href="#apply">지원</a><a href="#numbers">상태창 수치</a><a href="#work">일</a><a href="#enter">입장</a>
+    <a href="#world">공고</a><a href="#history">배경</a><a href="#words">이 구역의 말</a><a href="#ads">고용주</a><a href="#places">다니실 곳</a><a href="#people">사람들</a><a href="#apply">지원</a><a href="#numbers">상태창 수치</a><a href="#bond">관계</a><a href="#work">일</a><a href="#enter">입장</a>
     <button class="play" type="button" disabled aria-disabled="true">크랙에서 플레이 · 공개 예정</button>
   </div>
 </nav>
@@ -370,9 +377,20 @@ body{text-align:justify}
   </div>
 </section>
 
+<section id="bond">
+  <div class="sec-no">09 · 관계</div>
+  <h2>관계의 변화 <small>상태창의 [인연] 줄</small></h2>
+  <p style="max-width:760px">상태창의 [인연] 줄에는 만난 사람마다 이모지가 하나씩 붙습니다. 그 사람이 당신을 어떻게 보는지입니다. 처음 칸은 사람마다 달라서 대개 😐 중립이나 🤔 탐색에서 시작하고, 처음부터 경계하는 사람도 있습니다. 위기를 함께 넘기거나 비밀을 나누거나 약속을 지킬 때 한 칸씩 달라집니다. 말이나 선물, 돈으로는 움직이지 않고, 한 사람에 하루 한 칸까지입니다.</p>
+  <ol class="ladder">
+    <li><b>😡</b>적대</li><li><b>😒</b>냉담</li><li><b>🔒</b>경계</li><li><b>🤔</b>탐색</li><li><b>😐</b>중립</li><li><b>🙂</b>호감</li><li><b>🤝</b>신뢰</li><li><b>😳</b>연모</li><li><b>🥰</b>사랑</li>
+  </ol>
+  <p class="keyline"><b>🗝️</b> 이 사람은 당신에게 숨겨 둔 얼굴을 보였습니다.</p>
+  <p class="cap">[이정표] 줄에는 당신이 직접 겪은 큰일이 짧은 낱말로 쌓입니다. 조용히 건너뛴 날에는 쌓이지 않습니다.</p>
+</section>
+
 <div class="ember">
 <section id="work">
-  <div class="sec-no">09 · 일</div>
+  <div class="sec-no">10 · 일</div>
   <h2>무엇을 할 수 있나</h2>
   <ul class="life">
     <li>공고 하나를 골라 첫 고용주의 일을 합니다. 다른 세력도 당신을 끌어가려 합니다.</li>
@@ -393,7 +411,7 @@ body{text-align:justify}
 </section>
 
 <section class="enter" id="enter">
-  <div class="sec-no">10 · 입장</div>
+  <div class="sec-no">11 · 입장</div>
   <button class="big" type="button" disabled aria-disabled="true">크랙에서 플레이 · 공개 예정</button>
   <p>접선 대기 중. 공개하면 이 단추가 열립니다.</p>
 </section>
@@ -444,7 +462,8 @@ body{text-align:justify}
   function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
   P.forEach(function(p){
     var card=el('article','person');card.style.setProperty('--c',C[p[2]]);card.dataset.fac=p[2];
-    card.appendChild(el('div','ph','사진 준비 중'));
+    var ph=el('a','ph');ph.href='images/people/'+p[0]+'.webp';ph.target='_blank';ph.rel='noopener';ph.setAttribute('aria-label',p[0]+' 인물 카드 크게 보기');
+    var im=new Image();im.src='images/people/'+p[0]+'.webp';im.alt=p[0]+' 인물 카드';im.width=912;im.height=624;im.loading='lazy';im.decoding='async';ph.appendChild(im);card.appendChild(ph);
     var inn=el('div','in');
     inn.appendChild(el('div','fac',p[2]));
     var h=el('h4',null,p[0]);h.appendChild(el('span',null,p[1]));inn.appendChild(h);
