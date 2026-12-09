@@ -1,488 +1,180 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>출입 금지 7년째, 신입 채집꾼 구함</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>출입 금지 7년째, 신입 채집꾼 구함 · 안내문</title>
 <meta name="description" content="일당 높음. 생존 확률은 공개합니다. 출입 금지 구역을 드나드는 채집꾼들의 군상극.">
-<style>
-:root{
-  --bg:#0c0f14; --bg2:#12161d; --panel:#161b24; --line:#2a313d; --dim:#7d8796; --text:#cfd5df;
-  --light:#f4f6fa; --ember:#e08a3c;
-  --mono:ui-monospace,"D2Coding","Nanum Gothic Coding","SFMono-Regular",Menlo,Consolas,monospace;
-  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--light)}
-h1,h2,h3,h4{color:var(--light);line-height:1.35;margin:0}
-p{margin:0 0 1em}
-.mono{font-family:var(--mono)}
-
-/* 입장 화면 */
-#gate{position:fixed;inset:0;z-index:50;background:#07090c;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .7s ease}
-#gate.out{opacity:0;pointer-events:none}
-.phone{width:min(460px,100%);border:1px solid var(--line);border-radius:18px;background:#0a0d11;padding:18px 18px 22px;box-shadow:0 0 0 6px #050608,0 30px 80px #000}
-.addr{height:30px;border:1px solid var(--line);border-radius:8px;margin-bottom:16px;display:flex;align-items:center;padding:0 10px;color:#3d4552;font:12px var(--mono)}
-.board-title{font:700 20px var(--mono);color:var(--light);margin-bottom:4px}
-.board-sub{font:12px var(--mono);color:var(--dim);margin-bottom:14px}
-.posts{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--line)}
-.posts li{font:13px/1.5 var(--mono);padding:8px 2px;border-bottom:1px solid var(--line);color:var(--text);filter:blur(5px);opacity:.45;transition:filter .5s ease,opacity .5s ease}
-.posts li.on{filter:none;opacity:1}
-.posts b{color:var(--light);font-weight:700}
-.gate-btn{width:100%;padding:13px;border:1px solid var(--light);background:var(--light);color:#0a0d11;font:700 15px var(--mono);border-radius:8px;cursor:pointer}
-.gate-btn:hover{background:#fff}
-.gate-btn:disabled{opacity:.5;cursor:default}
-.gate-note{margin:14px 0 0;text-align:center;font-size:12px;color:var(--dim)}
-.ridge{display:block;width:100%;height:auto;margin:0 0 14px}
-
-/* 허브 단추(공통 꼴) */
-.hub{position:absolute;top:.6rem;left:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid currentColor;border-radius:6px;font-size:.95rem;line-height:1;text-decoration:none;color:var(--text);background:rgba(0,0,0,.35)}
-.hub svg{width:17px;height:20px;flex:none}
-.hub:hover,.hub:focus-visible{color:var(--bg);background:var(--ember)}
-.play{font:700 12.5px var(--mono);padding:7px 12px;border:1px dashed var(--dim);color:var(--dim);border-radius:6px;background:transparent;white-space:nowrap;cursor:not-allowed}
-
-/* 머리 */
-.hero{position:relative;padding:3.9rem 18px 0;text-align:center;background:linear-gradient(#090b0f,#0c0f14 70%)}
-.hero-in{max-width:880px;margin:0 auto}
-.hero img.title{width:min(720px,100%);margin:0 auto 18px}
-.hero .where{font:12px var(--mono);color:var(--dim);margin:0 0 16px}
-.hero .tag{font:700 clamp(17px,2.6vw,22px) var(--mono);color:var(--light);margin:0 0 8px}
-.hero .kind{color:var(--dim);margin:0 0 6px}
-.hero .hello{font:13.5px var(--mono);color:var(--text);margin:0 0 26px}
-.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:720px;margin:0 auto}
-.strip div{background:var(--panel);padding:12px 4px}
-.strip b{display:block;font:700 22px var(--mono);color:var(--light)}
-.strip span{font-size:12px;color:var(--dim)}
-.hero .ridge{margin-top:34px}
-
-/* 차례 띠: 머리 아래, 스크롤하면 위에 붙는다 */
-nav.toc{position:sticky;top:0;z-index:20;background:rgba(12,15,20,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.toc-in{max-width:1080px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
-.toc-in::-webkit-scrollbar{display:none}
-nav.toc a{flex:none;font:13px var(--mono);text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
-nav.toc a:hover{border-color:var(--light);color:var(--light)}
-nav.toc .play{flex:none;margin-left:auto}
-section{scroll-margin-top:56px}
-footer .hubline{margin:10px 0 0}
-footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--ember)}
-
-section{max-width:1080px;margin:0 auto;padding:44px 18px 10px}
-.sec-no{font:12px var(--mono);color:var(--dim);letter-spacing:.08em;margin-bottom:4px}
-h2{font-size:clamp(22px,3.4vw,28px);margin-bottom:18px}
-h2 small{display:block;font:400 13px var(--mono);color:var(--dim);margin-top:6px}
-h3{font-size:18px;margin:30px 0 12px}
-.lead p{max-width:760px}
-.pull{font:700 18px var(--mono);color:var(--light);margin:22px 0 0}
-
-.grid{display:grid;gap:12px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px}
-.card h4{font-size:16px;margin-bottom:6px}
-.card p{margin:0;font-size:14.5px}
-.card .k{font:12px var(--mono);color:var(--dim);display:block;margin:10px 0 2px}
-ul.life{margin:0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-ul.life li{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:6px;padding:11px 14px;font-size:14.5px}
-
-/* 낱말 */
-dl.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
-dl.words div{background:var(--panel);padding:11px 14px}
-dl.words dt{font:700 14px var(--mono);color:var(--light)}
-dl.words dd{margin:2px 0 0;font-size:14px}
-
-/* 공고 */
-.ads{border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.ad{display:grid;grid-template-columns:44px 170px 1fr 250px;gap:12px;align-items:baseline;padding:13px 14px;border-bottom:1px solid var(--line);background:var(--panel);font-size:14.5px}
-.ad:last-child{border-bottom:0}
-.ad .n{font:700 18px var(--mono);color:var(--light)}
-.ad .who{font:700 14px var(--mono);color:var(--light)}
-.ad .meet{color:var(--dim);font-size:13.5px}
-.ad .who.blank{color:var(--dim)}
-
-/* 깊이 */
-.depth{position:relative;padding-left:22px;border-left:1px dashed var(--dim)}
-.place{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:10px}
-.place::before{content:"";position:absolute;left:-28px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--light);box-shadow:0 0 10px var(--light)}
-.place .d{font:12px var(--mono);color:var(--dim)}
-.place h4{font-size:16px;margin:1px 0 4px}
-.place p{margin:0;font-size:14.5px}
-.place .shot{display:block;width:100%;aspect-ratio:5/1;object-fit:cover;border-radius:6px;margin:4px 0 10px;background:#111}
-
-/* 사람들 */
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
-.filters button{font:13px var(--mono);background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--light);color:#0a0d11;border-color:var(--light);font-weight:700}
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.person{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c,var(--dim));border-radius:10px;padding:0 0 14px;overflow:hidden}
-.person .ph{display:block;aspect-ratio:1216/832;background:#11151c;border-bottom:1px solid var(--line);overflow:hidden}
-.person .ph img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
-.person .ph:hover img,.person .ph:focus-visible img{transform:scale(1.03)}
-.ladder{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:16px 0 8px;justify-content:center;text-align:center}
-.ladder li{flex:1 1 64px;max-width:92px;border:1px solid var(--line);border-radius:8px;padding:8px 4px;font:13px var(--mono);background:var(--panel);color:var(--text)}
-.ladder b{display:block;font-size:24px;line-height:1.3;font-weight:normal}
-.keyline{text-align:center;font-size:15px;color:var(--light)}
-.keyline b{font-weight:normal;margin-right:6px}
-.person .in{padding:12px 14px 0}
-.person .fac{font:12px var(--mono);color:var(--c,var(--dim))}
-.person h4{font-size:17px;margin:1px 0 2px}
-.person h4 span{font:400 13px var(--mono);color:var(--dim);margin-left:6px}
-.person .one{font-size:14px;margin:0 0 8px}
-.person .say{font-size:14px;color:var(--light);margin:0;padding-left:10px;border-left:2px solid var(--c,var(--dim))}
-.person[hidden]{display:none}
-
-/* 수치 */
-code.statline{display:block;font:13px/1.6 var(--mono);background:#07090c;border:1px solid var(--line);border-radius:6px;padding:10px 12px;color:var(--light);overflow-x:auto;white-space:nowrap;margin:0 0 12px}
-.cap{font:12px var(--mono);color:var(--dim);margin:0 0 4px}
-.stat h4{font:700 18px var(--mono)}
-.stat .what{color:var(--dim);font-size:13.5px;margin:2px 0 4px}
-.stat dl{margin:0}
-.stat dt{font:12px var(--mono);color:var(--dim);margin-top:9px}
-.stat dd{margin:1px 0 0;font-size:14.5px}
-
-ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
-ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px 13px 54px;position:relative;font-size:15px}
-ol.steps li::before{content:counter(s);position:absolute;left:16px;top:11px;font:700 20px var(--mono);color:var(--light)}
-.form{font:13.5px/1.9 var(--mono);background:#07090c;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--text)}
-.form b{color:var(--light)}
-.form span{color:#4a5361}
-
-.ember{border-top:1px solid #3a2a1c;background:linear-gradient(#0c0f14,#14100c);margin-top:40px}
-.ember h2{color:#ffd9b0}
-.enter{text-align:center;padding-bottom:50px}
-.enter .big{display:inline-block;font:700 16px var(--mono);padding:14px 26px;border:1px dashed var(--ember);color:var(--ember);border-radius:8px;background:transparent;cursor:not-allowed}
-.enter p{color:var(--dim);font-size:13.5px;margin-top:12px}
-footer{border-top:1px solid var(--line);padding:22px 18px 40px;text-align:center;color:var(--dim);font-size:12.5px;max-width:860px;margin:0 auto}
-
-@media (max-width:760px){
-  .ad{grid-template-columns:34px 1fr;row-gap:2px}
-  .ad .what,.ad .meet{grid-column:2}
-  .strip b{font-size:18px}
-  .strip span{font-size:11px}
-  section{padding-top:36px}
-}
-@media (prefers-reduced-motion:reduce){.posts li,#gate{transition:none}html{scroll-behavior:auto}}
-/* 본문은 양쪽 맞춤(2026-12-07 제작자). 가운데·오른쪽으로 둔 곳은 그대로다 */
-body{text-align:justify}
-</style>
+<meta property="og:title" content="출입 금지 7년째, 신입 채집꾼 구함">
+<meta property="og:description" content="일당 높음. 생존 확률은 공개합니다.">
+<meta property="og:image" content="images/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/crack-site.css">
+<style>:root{--bg:#0c0f14;--panel:#161b24;--panel2:#1d2430;--line:rgba(255,255,255,.11);--text:#e6e9ef;--muted:#8f99a8;--accent:#e08a3c;--accent-ink:#1a0f05;--font-head:"Black Han Sans","Noto Sans KR",sans-serif}
+.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+.board li{display:grid;grid-template-columns:2.4rem 1fr auto;gap:.8rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem}
+.board .no{font-family:var(--font-head);font-size:1.6rem;color:var(--accent);text-align:center}
+.board b{font-size:.92rem;color:var(--muted);font-weight:400}
+.board p{margin:.1rem 0 0;font-weight:700}
+.board .meet{display:flex;flex-direction:column;align-items:flex-end;min-height:44px;justify-content:center;padding:.2rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--panel2);cursor:pointer;font-family:var(--font-head);font-size:1.05rem;text-align:right;line-height:1.25}
+.board .meet small,.board .meet span{font-family:var(--font-body);font-size:.72rem;color:var(--muted)}
+.board .meet:hover{border-color:var(--accent)}
+.word h4,.stat h4{margin:0 0 .3rem;font-family:var(--font-head);font-weight:400;font-size:1.15rem;color:var(--text)}
+.word p{margin:0;font-size:.92rem;color:var(--muted)}
+.role-card .say{margin:0;font-style:italic;color:var(--text)}
+@media (max-width:760px){.board{grid-template-columns:1fr}.board li{grid-template-columns:2rem 1fr}.board .meet{grid-column:1/-1;align-items:flex-start;text-align:left}}
+body{text-align:justify}</style>
 </head>
 <body>
-
-<!-- 입장 화면: 단추 하나만. 적는 칸 없음 -->
-<div id="gate" role="dialog" aria-label="솔목 안쪽 구인 게시판">
-  <div class="phone">
-    <svg class="ridge" viewBox="0 0 420 70" aria-hidden="true">
-      <path d="M0 58 L40 44 L78 50 L120 30 L165 42 L210 22 L262 40 L300 28 L348 46 L390 36 L420 44 L420 70 L0 70Z" fill="#0f1319"/>
-      <g fill="#f4f6fa"><circle cx="40" cy="43" r="1.6"/><circle cx="78" cy="49" r="1.6"/><circle cx="120" cy="29" r="1.6"/><circle cx="165" cy="41" r="1.6"/><circle cx="210" cy="21" r="1.6"/><circle cx="262" cy="39" r="1.6"/><circle cx="300" cy="27" r="1.6"/><circle cx="348" cy="45" r="1.6"/><circle cx="390" cy="35" r="1.6"/></g>
-    </svg>
-    <div class="addr">&nbsp;</div>
-    <div class="board-title">「솔목 안쪽 구인」</div>
-    <div class="board-sub">글 8 · 마지막 갱신 7년째</div>
-    <ul class="posts" id="posts">
-      <li><b>①</b> [다온동력공사 수습원] 시료 운반. 생존 확률 공개함.</li>
-      <li><b>②</b> [울타리안전] 수색 보조·유해 수습. 세 번 돌아오면 정식 채용.</li>
-      <li><b>③</b> [익명 변호인] 단층 보고서 원본 회수. 불법임을 미리 알림.</li>
-      <li><b>④</b> [고물상] 짐꾼 구함. 경력 무관. 운 좋은 사람.</li>
-      <li><b>⑤</b> [남은말] 위패와 사진 찾아 줄 사람. 밥과 방 있음.</li>
-      <li><b>⑥</b> [땅울림회] 순례 동행. 땅의 말을 들을 줄 아는 분.</li>
-      <li><b>⑦</b> [1인 매체] 발전소까지 동행 촬영. 카메라 지급.</li>
-      <li><b>⑧</b> [B2] 발전소 지하 2층의 서류. 보수는 부르는 대로.</li>
-    </ul>
-    <button class="gate-btn" id="open" type="button">공고 보기</button>
-    <p class="gate-note">이 안내문은 가상의 이야기를 소개합니다.</p>
-  </div>
+<header class="topbar"><div class="wrap">
+<a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
+<a class="brand" href="#top">신입 채집꾼 구함<small>SOLMOK · 7 YEARS CLOSED</small></a>
+<nav class="toc" aria-label="차례"><a href="#world">공고</a><a href="#factions">고용주</a><a href="#people">사람들</a><a href="#roles">지원자</a><a href="#places">다니실 곳</a><a href="#guide">이용 안내</a></nav>
+<a class="play" aria-disabled="true" role="link"><span class="long">크랙에서 플레이 · </span>공개 예정</a>
+</div></header>
+<main id="top">
+<section class="hero" aria-label="소개"><div class="wrap">
+<div>
+<div class="eyebrow">솔목 안쪽 구인 · 글 8 · 마지막 갱신 7년째</div>
+<h1 class="sr">출입 금지 7년째, 신입 채집꾼 구함</h1>
+<img class="logo" src="images/title-logo.webp" alt="출입 금지 7년째, 신입 채집꾼 구함" width="1200" height="351">
+<p class="one">일당 높음.<br>생존 확률은 공개합니다.</p>
+<p class="desc">7년 전 지진으로 무너진 원자력발전소, 울타리로 막힌 군 하나. 그 안을 드나드는 채집꾼들의 군상극입니다. 경력 무관, 돌아오실 분. 지원서는 한 번에 받습니다.</p>
+<div class="btns"><a class="btn" href="#people">등장인물 스무 명 보기 ↓</a><a class="btn" href="#guide">지원하는 법</a></div>
 </div>
-
-<header class="hero">
-  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
-  <div class="hero-in">
-    <p class="where">솔목 안쪽 구인 · 글 8 · 마지막 갱신 7년째</p>
-    <img class="title" src="images/title.webp" alt="출입 금지 7년째, 신입 채집꾼 구함" width="1400" height="409">
-    <p class="tag">일당 높음. 생존 확률은 공개합니다.</p>
-    <p class="kind">출입 금지 구역을 드나드는 채집꾼들의 군상극</p>
-    <p class="hello">경력 무관. 돌아오실 분. 지원서는 한 번에 받습니다.</p>
-    <div class="strip">
-      <div><b>20</b><span>등장인물</span></div>
-      <div><b>8</b><span>공고</span></div>
-      <div><b>7</b><span>다니실 곳</span></div>
-      <div><b>6</b><span>상태창 수치</span></div>
-      <div><b>10</b><span>엔딩</span></div>
-    </div>
-  </div>
-  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 96 L90 70 L170 82 L260 48 L360 72 L470 34 L580 66 L690 44 L800 76 L900 52 L1010 80 L1110 60 L1200 74 L1200 120 L0 120Z" fill="#12161d"/>
-    <g fill="#f4f6fa"><circle cx="90" cy="68" r="2"/><circle cx="170" cy="80" r="2"/><circle cx="260" cy="46" r="2"/><circle cx="360" cy="70" r="2"/><circle cx="470" cy="32" r="2"/><circle cx="580" cy="64" r="2"/><circle cx="690" cy="42" r="2"/><circle cx="800" cy="74" r="2"/><circle cx="900" cy="50" r="2"/><circle cx="1010" cy="78" r="2"/><circle cx="1110" cy="58" r="2"/></g>
-  </svg>
-</header>
-
-<nav class="toc" aria-label="차례">
-  <div class="toc-in">
-    <a href="#world">공고</a><a href="#history">배경</a><a href="#words">이 구역의 말</a><a href="#ads">고용주</a><a href="#places">다니실 곳</a><a href="#people">사람들</a><a href="#apply">지원</a><a href="#numbers">상태창 수치</a><a href="#bond">관계</a><a href="#work">일</a><a href="#enter">입장</a>
-    <button class="play" type="button" disabled aria-disabled="true">크랙에서 플레이 · 공개 예정</button>
-  </div>
-</nav>
-
-<section id="world" class="lead">
-  <div class="sec-no">01 · 공고</div>
-  <h2>울타리 안쪽에서 사람을 구합니다</h2>
-  <p>7년 전 지진으로 솔목 원자력발전소가 무너졌습니다. 해안의 군 하나가 통째로 출입 금지가 되었습니다. 울타리 밖 한국은 멀쩡합니다. 휴대폰이 터지고, 택배가 오고, 뉴스는 다른 이야기를 합니다.</p>
-  <p>군 경계를 따라 울타리가 섰습니다. 7년째 밤마다 투광등이 켜집니다. 공식 발표는 자연재해, 사망 41명, 실종 0명입니다.</p>
-  <p>울타리 안에서는 '열매'라 부르는 이상한 물건이 맺힙니다. 빛과 무게와 온도가 제멋대로이고, 바깥에서는 비싸게 팔립니다. 들고 나오는 것은 불법입니다. 그래서 사람이 필요합니다.</p>
-  <p>물리가 어긋난 자리가 있습니다. 빗물이 떠 있고, 소리가 거꾸로 감기고, 같은 길로 되돌아옵니다. 채집꾼들은 '고장 난 자리'라 부르고 흙을 던져 봅니다. 가끔 여진이 옵니다. 여진이 지나가면 길이 바뀌고 새 열매가 맺힙니다.</p>
-  <p>주소 없는 게시판에 구인 공고가 여덟 개 올라와 있습니다. 연구소, 봉쇄 업체, 소송 모임, 밀거래상, 남은 주민, 순례 집단, 기자, 그리고 정체를 밝히지 않는 의뢰인 'B2'. 합법 회사의 이름이 왜 거기 있는지는 아무도 적어 두지 않았습니다.</p>
-  <p class="pull">당신은 그중 하나를 눌렀습니다.</p>
-</section>
-
-<section id="history">
-  <div class="sec-no">02 · 배경</div>
-  <h2>어쩌다 이렇게 되었나 <small>세상에 알려진 것까지만 적습니다</small></h2>
-  <div class="lead">
-    <p>7년 전 솔목에 큰 지진이 났습니다. 해안의 솔목 원자력발전소 1·2호기 건물이 반쯤 무너졌고, 군 하나가 통째로 비워졌습니다. 사람들은 하룻밤 사이에 버스를 타고 떠났습니다. 빨래는 마당에 걸린 채로, 시계는 그 시각에 멈춘 채로 남았습니다.</p>
-    <p>발전소를 운영하던 다온동력공사는 사고수습연구원(수습원)을 세웠습니다. 수습원은 발표문을 냈습니다. 자연재해, 사망 41명, 실종 0명. 그 뒤로 발표문은 해마다 조금씩 고쳐 다시 나오지만 숫자는 바뀌지 않았습니다.</p>
-    <p>그해 군 경계를 따라 울타리가 섰고, 지키는 일은 울타리안전이라는 외주 업체가 맡았습니다.</p>
-    <p>알려지기로는 지진 뒤 몇 달이 지나 울타리 안에서 '열매'가 맺히기 시작했습니다. 그때부터 울타리에 구멍이 났습니다.</p>
-  </div>
-
-  <h3>사람들은 어떻게 사나</h3>
-  <ul class="life">
-    <li>읍내까지는 바깥과 다르지 않습니다. 버스가 다니고 휴대폰이 터집니다. 다만 모텔 창밖으로 울타리 불빛이 보입니다.</li>
-    <li>읍내 철물점은 흙 포대를 팝니다. 채집꾼은 고장 난 자리 앞에서 흙을 한 줌 던져 보고 걸음을 정합니다.</li>
-    <li>채집꾼은 하루 벌어 하루 삽니다. 돈은 만 원 단위로 셉니다. 신입의 운반 한 번은 십만 원에서 삼십만 원쯤, 깊은 곳의 열매는 그보다 훨씬 비쌉니다. 울타리 구멍을 지나는 값, 장비, 약, 방값이 그만큼 빠집니다.</li>
-    <li>하루는 대개 이렇습니다. 바깥에서 고용주를 만나고, 해 뜨기 전 울타리를 넘고, 안쪽에서 일하고, 해 지면 쉼터나 남은말에서 잡니다. 그날의 일이 끝나면 조용한 날 하루이틀은 한두 줄로 건너뛰고 다음 일로 갑니다.</li>
-    <li>휴대폰은 첫째 고개까지 터집니다. 그 안쪽에서는 무전기와 고함으로 연락합니다.</li>
-    <li>쉼터의 값은 돈이 아니라 장작입니다.</li>
-    <li>남은말 사람들은 밭을 갈고 무덤을 돌봅니다. 모자란 물건은 울타리안전의 몇 사람이 몰래 대 줍니다.</li>
-    <li>여진은 이틀에 한 번쯤 예고 없이 옵니다. 여진 뒤에는 새 열매를 찾아 채집꾼이 몰립니다.</li>
-  </ul>
-
-  <h3>여덟 곳이 쥔 것, 바라는 것</h3>
-  <div class="grid g2">
-    <div class="card" style="border-top:3px solid #e6c84a"><h4>수습원</h4><span class="k">쥔 것</span><p>열매를 연구할 수 있는 단 하나의 허가, 발표문</p><span class="k">바라는 것</span><p>열매 연구와 봉쇄를 지키는 것</p><span class="k">다른 곳과의 사이</span><p>울타리안전의 발주처. 고물상을 단속하라고 한다. 소송연대와는 법정의 적</p></div>
-    <div class="card" style="border-top:3px solid #8f956a"><h4>울타리안전</h4><span class="k">쥔 것</span><p>울타리, 초소, 투광등, 유해 수습</p><span class="k">바라는 것</span><p>해마다 봉쇄 계약을 다시 따는 것</p><span class="k">다른 곳과의 사이</span><p>수습원의 하청. 고물상과는 뇌물로 길을 여는 사이. 서로 필요해서 더 미워한다. 남은말과는 쫓고 숨는 사이</p></div>
-    <div class="card" style="border-top:3px solid #9aa0a8"><h4>소송연대</h4><span class="k">쥔 것</span><p>피해자들의 이름과 7년의 기다림</p><span class="k">바라는 것</span><p>단층 보고서 원본을 찾아 법정에 내는 것</p><span class="k">다른 곳과의 사이</span><p>기자와 같은 쪽이지만 서로 잘 믿지 않는다</p></div>
-    <div class="card" style="border-top:3px solid #c0604a"><h4>고물상</h4><span class="k">쥔 것</span><p>바깥 판로와 열매 장부</p><span class="k">바라는 것</span><p>열매를 바깥에 파는 것</p><span class="k">다른 곳과의 사이</span><p>울타리와 뇌물로 묶여 있다. 수습원은 이들을 단속하라고 요구한다</p></div>
-    <div class="card" style="border-top:3px solid #a45c84"><h4>남은말</h4><span class="k">쥔 것</span><p>떠나지 않은 사람들의 마을, 안쪽의 길눈</p><span class="k">바라는 것</span><p>떠나지 않고 사는 것, 떠난 이웃의 위패와 사진을 돌려주는 것</p><span class="k">다른 곳과의 사이</span><p>순례자들이 무덤 땅을 밟아 다투지만, 그들에게도 밥을 준다</p></div>
-    <div class="card" style="border-top:3px solid #a58a66"><h4>땅울림회</h4><span class="k">쥔 것</span><p>무너진 보건지소의 제단과 순례 길</p><span class="k">바라는 것</span><p>땅의 소리를 들으러 가는 것</p><span class="k">다른 곳과의 사이</span><p>바깥에서는 사이비라 부른다. 소문과 다르다는 말도 있다</p></div>
-    <div class="card" style="border-top:3px solid #c9a23a"><h4>1인 매체</h4><span class="k">쥔 것</span><p>카메라와 수첩</p><span class="k">바라는 것</span><p>발전소까지 가서 확인된 것만 쓰는 것</p><span class="k">다른 곳과의 사이</span><p>소송연대와 같은 쪽이지만 서로 잘 믿지 않는다</p></div>
-    <div class="card" style="border-top:3px solid #8a5ab0"><h4>B2</h4><span class="k">쥔 것</span><p>알 수 없음</p><span class="k">바라는 것</span><p>발전소 지하 2층의 서류</p><span class="k">다른 곳과의 사이</span><p>얼굴을 아는 사람이 없다. 연락책만 나온다</p></div>
-  </div>
-  <p style="margin-top:14px">쉼터는 어느 곳에도 속하지 않습니다. 첫째 고개의 모닥불 앞에서는 세력이 달라도 싸우지 않습니다.</p>
-
-  <h3>당신의 자리</h3>
-  <p class="lead" style="max-width:760px">당신은 주소 없는 게시판의 공고를 보고 솔목군 경계 밖 읍내에 온 신입 채집꾼입니다. 이름은 대화 프로필대로, 나이와 성별, 하던 일, 기술, 소지품은 지원서에 적은 대로입니다. 고른 공고의 고용주 편에서 시작하지만, 다른 곳도 신입을 끌어가려 합니다. 열매를 따서 팔고 돌아오기만 해도 되고, 7년 전 발표가 어디서부터 틀렸는지 쫓아도 됩니다.</p>
-</section>
-
-<section id="words">
-  <div class="sec-no">03 · 이 구역의 말</div>
-  <h2>이 구역의 말</h2>
-  <dl class="words">
-    <div><dt>안쪽, 바깥</dt><dd>울타리 안과 밖. 바깥은 멀쩡하다</dd></div>
-    <div><dt>울타리</dt><dd>봉쇄선. 그리고 그걸 지키는 외주 업체</dd></div>
-    <div><dt>열매</dt><dd>구역에서 맺히는 이상한 물건. 바깥에서 비싸다</dd></div>
-    <div><dt>고장 난 자리</dt><dd>물리가 어긋난 곳. 흙을 던져 본다</dd></div>
-    <div><dt>여진</dt><dd>오면 길이 바뀌고 새 열매가 맺힌다. 구역의 시계</dd></div>
-    <div><dt>고개</dt><dd>첫째, 둘째, 셋째. 깊을수록 비싸고 위험하다</dd></div>
-    <div><dt>쉼터</dt><dd>첫째 고개의 모닥불. 누구든 여기서는 싸우지 않는다</dd></div>
-    <div><dt>돌아온 횟수</dt><dd>채집꾼을 재는 단위. "세 번 돌아오면 이름 외워 줄게."</dd></div>
-    <div><dt>수습원</dt><dd>다온동력공사 사고수습연구원. 합법으로 열매를 연구하는 곳</dd></div>
-    <div><dt>고물상</dt><dd>열매 밀거래 조직. 군 경계의 고물상을 간판으로 쓴다</dd></div>
-    <div><dt>남은말</dt><dd>떠나지 않은 사람들이 사는 둘째 고개의 마을</dd></div>
-    <div><dt>신입</dt><dd>당신</dd></div>
-  </dl>
-</section>
-
-<section id="ads">
-  <div class="sec-no">04 · 고용주</div>
-  <h2>공고 여덟 <small>번호 · 올린 곳 · 공고 · 첫날 만나는 사람</small></h2>
-  <div class="ads">
-    <div class="ad"><span class="n">①</span><span class="who">다온동력공사 수습원</span><span class="what">시료 운반. 생존 확률 공개함.</span><span class="meet">기유라(34, 확률로 말하는 연구원)</span></div>
-    <div class="ad"><span class="n">②</span><span class="who">울타리안전</span><span class="what">수색 보조·유해 수습. 세 번 돌아오면 정식 채용.</span><span class="meet">도해성(25, 다 믿는 수색조원)</span></div>
-    <div class="ad"><span class="n">③</span><span class="who">익명 변호인</span><span class="what">단층 보고서 원본 회수. 불법임을 미리 알림.</span><span class="meet">제하준(30, 불법도 고지부터 하는 변호사)</span></div>
-    <div class="ad"><span class="n">④</span><span class="who">고물상</span><span class="what">짐꾼 구함. 경력 무관. 운 좋은 사람.</span><span class="meet">채다솜(29, 소문난 에이스 운반책)</span></div>
-    <div class="ad"><span class="n">⑤</span><span class="who">남은말</span><span class="what">위패와 사진 찾아 줄 사람. 밥과 방 있음.</span><span class="meet">석우람(31, 높임을 모르는 사냥꾼)</span></div>
-    <div class="ad"><span class="n">⑥</span><span class="who">땅울림회</span><span class="what">순례 동행. 땅의 말을 들을 줄 아는 분.</span><span class="meet">안새벽(24, 땅의 말을 듣는 인솔자)</span></div>
-    <div class="ad"><span class="n">⑦</span><span class="who">1인 매체</span><span class="what">발전소까지 동행 촬영. 카메라 지급.</span><span class="meet">오나래(26, 취미부터 묻는 코디네이터)</span></div>
-    <div class="ad"><span class="n">⑧</span><span class="who blank">B2 · 올린 곳 없음</span><span class="what">발전소 지하 2층의 서류. 보수는 부르는 대로.</span><span class="meet">라세인(31, B2의 연락책)</span></div>
-  </div>
-</section>
-
-<section id="places">
-  <div class="sec-no">05 · 다니실 곳</div>
-  <h2>바깥에서 안쪽으로 <small>깊을수록 비싸고 위험합니다</small></h2>
-  <div class="depth">
-    <div class="place"><span class="d">바깥</span><img class="shot" src="images/places/town.webp" alt="밤의 작은 읍내와 모텔 불빛" loading="lazy" width="960" height="192"><h4>경계 밖 읍내</h4><p>경계에서 4킬로미터. 모텔, 철물점, 버스 터미널, 소송연대 사무실. 이야기는 이 읍내의 모텔 방에서 시작한다</p></div>
-    <div class="place"><span class="d">바깥</span><img class="shot" src="images/places/scrapyard.webp" alt="해 질 녘 고철 더미가 쌓인 고물상 마당" loading="lazy" width="960" height="192"><h4>군 경계 고물상</h4><p>겉보기엔 그냥 고물상이다. 새벽 마당에 짐꾼들이 모이고, 거래가 끝나면 차를 한 잔 내준다</p></div>
-    <div class="place"><span class="d">울타리</span><img class="shot" src="images/places/fence.webp" alt="산을 가로지르는 철조망과 투광등, 초소 하나" loading="lazy" width="960" height="192"><h4>초소와 투광등</h4><p>3번 초소, 수습원 전진 기지와 제염실. 밤마다 산등성이를 따라 하얀 불이 이어진다. 어딘가에 구멍이 있다</p></div>
-    <div class="place"><span class="d">첫째 고개</span><img class="shot" src="images/places/shelter.webp" alt="고갯마루의 무너진 휴게소 터와 모닥불" loading="lazy" width="960" height="192"><h4>쉼터</h4><p>모닥불과 장작더미. 허풍과 농담이 여기서 난다. 휴대폰은 여기까지 터진다</p></div>
-    <div class="place"><span class="d">둘째 고개</span><img class="shot" src="images/places/namunmal.webp" alt="고개 아래 낮은 집들과 밭" loading="lazy" width="960" height="192"><h4>남은말</h4><p>떠나지 않은 주민 몇십 명의 마을. 빈집마다 떠난 이웃들의 위패와 사진이 남아 있다. 외지인은 이장의 허락을 받아야 묵는다</p></div>
-    <div class="place"><span class="d">둘째 고개</span><img class="shot" src="images/places/altar.webp" alt="언덕 위 무너진 작은 건물과 촛불" loading="lazy" width="960" height="192"><h4>보건지소 제단</h4><p>언덕 위 무너진 보건지소. 땅울림회의 순례가 여기서 멈춘다</p></div>
-    <div class="place"><span class="d">셋째 고개 너머</span><img class="shot" src="images/places/plant.webp" alt="회색 하늘 아래 반쯤 무너진 발전소와 냉각탑" loading="lazy" width="960" height="192"><h4>솔목 원자력발전소</h4><p>반쯤 무너진 1·2호기. 고장 난 자리가 가장 촘촘하고 계측기가 쉬지 않는다. 지상의 현장 사무소에는 7년 전 서류가 흩어져 있다. 지하 2층은 계단이 반쯤 막히고 물이 찼다. 수습원도 잘 안 들어간다</p></div>
-  </div>
-</section>
-
-<section id="people">
-  <div class="sec-no">06 · 사람들</div>
-  <h2>울타리 안팎에서 만날 사람들 <small>누구에게나 사정이 하나씩 있습니다. 공고에는 적지 않습니다.</small></h2>
-  <p>당신의 성별은 자유입니다. 누구와 엮일지는 당신이 고릅니다. 등장인물은 전원 성인입니다.</p>
-  <div class="filters" id="filters" role="group" aria-label="자리로 거르기"></div>
-  <div class="people" id="people-list"></div>
-</section>
-
-<section id="apply">
-  <div class="sec-no">07 · 지원</div>
-  <h2>시작하는 법</h2>
-  <div class="grid g2">
-    <ol class="steps">
-      <li>공고 여덟 가운데 하나를 고릅니다.</li>
-      <li>지원서를 한 번에 채워 보냅니다(하던 일, 기술, 소지품, 누른 이유). 적은 내용이 곧 당신입니다.</li>
-      <li>빈칸은 '미기재'로 넘어갑니다. 번호를 비우면 쉼터에서 시작합니다.</li>
-    </ol>
-    <div class="form" aria-label="지원서 양식 보기">
-      <b>지원서 (한 번에 다 적어 주세요)</b><br>
-      고를 공고 번호: <span>____</span><br>
-      나이 / 성별: <span>____</span><br>
-      바깥에서 하던 일: <span>____</span><br>
-      기술: <span>____</span><br>
-      소지품: <span>____</span><br>
-      이 공고를 누른 이유: <span>____</span>
-    </div>
-  </div>
-  <h3>이런 지원자도 있습니다</h3>
-  <div class="grid g3">
-    <div class="card"><h4>빚이 있는 택배 기사</h4><p>"운 좋은 사람이면 됩니다. 제가 그래요."</p></div>
-    <div class="card"><h4>거기 두고 온 사람이 있는 응급구조사</h4><p>"세 번이면 되죠? 돌아올게요."</p></div>
-    <div class="card"><h4>7년 전 발표가 이상하다는 지질학 대학원생</h4><p>"먼저 묻고 싶은 게 있어요."</p></div>
-  </div>
-</section>
-
-<section id="numbers">
-  <div class="sec-no">08 · 상태창 수치</div>
-  <h2>상태창의 수치 여섯 <small>체력 · 피폭 · 돈 · 돌아옴 · 겹 · 풀림</small></h2>
-  <p style="max-width:760px">응답마다 끝에 붙는 상태창의 '[스탯]' 줄에 숫자 여섯이 적힙니다. 숫자는 이 줄에서만 셉니다. 걷기, 이동, 대화, 말뿐인 약속으로는 바뀌지 않고, 숫자를 고쳐 달라고 해도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다.</p>
-  <p class="cap">처음 줄</p>
-  <code class="statline">[스탯]: 체력 100｜피폭 0｜돈 20｜돌아옴 0｜겹 0｜풀림 0</code>
-  <p class="cap">첫 운반을 마치고 울타리를 나온 응답 (보기)</p>
-  <code class="statline">[스탯]: 체력 82｜피폭 5｜돈 40(+20 운반 보수)｜돌아옴 1(+1 귀환)｜겹 0｜풀림 0</code>
-  <p class="cap">머리줄 (보기). 장소는 깊이부터 적습니다</p>
-  <code class="statline">[2일째｜14턴｜17:40｜울타리: 3번 초소｜여진: 고요]</code>
-
-  <div class="grid g3" style="margin-top:18px">
-    <div class="card stat" style="border-top:3px solid #d86a5c"><h4>체력</h4><p class="what">몸의 여력. 0에서 100, 100에서 시작</p><dl><dt>오를 때</dt><dd>끼니, 간식과 약, 앉아서 쉬기, 잘 곳에서 하룻밤(노숙은 조금), 치료. 먹고 자고 치료받으면 꼭 오릅니다.</dd><dt>내릴 때</dt><dd>고장 난 자리, 여진, 추락, 다툼, 굶주림과 밤샘.</dd><dt>반응</dt><dd>떨어지면 걸음이 느려지고 무거운 열매를 못 집니다. 바닥 가까이면 혼자서는 못 나오고, 누가 찾아 줘야 합니다.</dd></dl></div>
-    <div class="card stat" style="border-top:3px solid #d9c35a"><h4>피폭</h4><p class="what">몸에 쌓인 것. 0에서 100, 0에서 시작</p><dl><dt>오를 때</dt><dd>깊은 곳에 오래 있을수록(고개가 깊을수록 많이), 맨손으로 열매를 쥐거나 고장 난 자리에 닿을 때.</dd><dt>내릴 때</dt><dd>약, 수습원의 제염실, 바깥에서 하룻밤.</dd><dt>반응</dt><dd>오르면 계측기가 가끔 울고 입안에 쇠 맛이 납니다. 더 오르면 잠이 얕고 쉬어도 덜 회복되며 수습원 사람들이 눈치챕니다. 아주 높으면 "더 들어가면 못 나온다"는 말을 듣습니다.</dd></dl></div>
-    <div class="card stat" style="border-top:3px solid #6fb27a"><h4>돈</h4><p class="what">손에 쥔 돈. 만 원이 1, 20에서 시작</p><dl><dt>오를 때</dt><dd>운반 보수, 열매를 판 값.</dd><dt>내릴 때</dt><dd>끼니, 방값, 약, 울타리 구멍 값, 장비. 쉼터는 장작으로 받습니다.</dd><dt>반응</dt><dd>바닥이면 구멍 값도 없습니다. 넉넉하면 고물상이 이름을 묻습니다. 아주 많으면 누군가 그 돈의 출처를 궁금해합니다.</dd></dl></div>
-    <div class="card stat" style="border-top:3px solid #6f9bd0"><h4>돌아옴</h4><p class="what">울타리 안에 들어갔다 살아서 바깥으로 나온 횟수</p><dl><dt>오를 때</dt><dd>바깥으로 나올 때마다 하나. 건너뛴 조용한 날에도 안쪽을 다녀왔다면 그 날마다 하나. 안에서 묵기만 한 날은 세지 않습니다.</dd><dt>내릴 때</dt><dd>줄지 않습니다.</dd><dt>반응</dt><dd>반태경은 사람을 이 숫자로 잽니다("세 번 돌아오면 이름 외워 줄게"). 늘수록 쉼터에 자리가 생기고, 신입이 길을 묻고, 언젠가는 당신을 두고 허풍이 돕니다.</dd></dl></div>
-    <div class="card stat" style="border-top:3px solid #f4f6fa"><h4>겹</h4><p class="what">7년 전 일을 증거로 확인한 정도. 0에서 4</p><dl><dt>오를 때</dt><dd>증거를 손에 쥐거나 직접 볼 때만. 바깥에서 안으로 차례로 열립니다.</dd><dt>내릴 때</dt><dd>증거를 잃어도 줄지 않습니다. 소문과 짐작으로는 오르지 않습니다.</dd><dt>반응</dt><dd>처음엔 다들 발표를 믿습니다. 하나씩 열 때마다 숫자가 왜 안 맞는지가 조금 더 보이고, 그 겹을 쥔 사람들이 당신을 다르게 봅니다.</dd></dl></div>
-    <div class="card stat" style="border-top:3px solid #e08a3c"><h4>풀림</h4><p class="what">마음이 풀린 사람의 수. 0에서 20</p><dl><dt>오를 때</dt><dd>등장인물마다 마음이 풀리는 일이 하나씩 있습니다. 그 일이 일어날 때 한 사람에 한 번.</dd><dt>내릴 때</dt><dd>줄지 않습니다. 호감, 대화, 선물로는 오르지 않습니다.</dd><dt>반응</dt><dd>이름을 불러 주는 사람이 생기고, 세력이 달라도 당신 말을 듣게 되고, 언젠가는 서로 다투던 사람들이 한자리에 앉습니다.</dd></dl></div>
-  </div>
-</section>
-
-<section id="bond">
-  <div class="sec-no">09 · 관계</div>
-  <h2>관계의 변화 <small>상태창의 [인연] 줄</small></h2>
-  <p style="max-width:760px">상태창의 [인연] 줄에는 만난 사람마다 이모지가 하나씩 붙습니다. 그 사람이 당신을 어떻게 보는지입니다. 처음 칸은 사람마다 달라서 대개 😐 중립이나 🤔 탐색에서 시작하고, 처음부터 경계하는 사람도 있습니다. 위기를 함께 넘기거나 비밀을 나누거나 약속을 지킬 때 한 칸씩 달라집니다. 말이나 선물, 돈으로는 움직이지 않고, 한 사람에 하루 한 칸까지입니다.</p>
-  <ol class="ladder">
-    <li><b>😡</b>적대</li><li><b>😒</b>냉담</li><li><b>🔒</b>경계</li><li><b>🤔</b>탐색</li><li><b>😐</b>중립</li><li><b>🙂</b>호감</li><li><b>🤝</b>신뢰</li><li><b>😳</b>연모</li><li><b>🥰</b>사랑</li>
-  </ol>
-  <p class="keyline"><b>🗝️</b> 이 사람은 당신에게 숨겨 둔 얼굴을 보였습니다.</p>
-  <p class="cap">[이정표] 줄에는 당신이 직접 겪은 큰일이 짧은 낱말로 쌓입니다. 조용히 건너뛴 날에는 쌓이지 않습니다.</p>
-</section>
-
-<div class="ember">
-<section id="work">
-  <div class="sec-no">10 · 일</div>
-  <h2>무엇을 할 수 있나</h2>
-  <ul class="life">
-    <li>공고 하나를 골라 첫 고용주의 일을 합니다. 다른 세력도 당신을 끌어가려 합니다.</li>
-    <li>고개를 하나씩 넘어 열매를 따고, 팔고, 돌아옵니다. 돌아오는 것도 일입니다.</li>
-    <li>7년 전 발표가 어디서부터 틀렸는지 쫓습니다. 쫓지 않아도 됩니다.</li>
-    <li>엔딩은 열 가지이고 100턴쯤부터 열립니다. 조건은 적지 않습니다.</li>
-    <li>당신의 성별은 자유이고 누구와 엮일지는 당신이 고릅니다. 등장인물은 전원 성인입니다.</li>
-  </ul>
-  <h3>입력창에서 부르는 단축어 여섯</h3>
-  <ul class="life">
-    <li><b style="font-family:var(--mono);color:var(--light)">/요약</b> 지금까지의 일과 현재 상황을 정리합니다.</li>
-    <li><b style="font-family:var(--mono);color:var(--light)">/사칭교정</b> AI가 당신의 대사나 행동을 대신 썼을 때 다시 쓰게 합니다.</li>
-    <li><b style="font-family:var(--mono);color:var(--light)">/짐점검</b> 배낭과 몸과 열매를 한눈에 봅니다.</li>
-    <li><b style="font-family:var(--mono);color:var(--light)">/모닥불</b> 쉼터나 남은말에서 밤을 넘깁니다.</li>
-    <li><b style="font-family:var(--mono);color:var(--light)">/한걸음</b> 전개가 너무 빠르거나 다들 너무 순할 때 한 걸음만 나아갑니다.</li>
-    <li><b style="font-family:var(--mono);color:var(--light)">/쉬어가기</b> 새 사건 없이 한숨 돌리는 장면으로 넘어갑니다.</li>
-  </ul>
-</section>
-
-<section class="enter" id="enter">
-  <div class="sec-no">11 · 입장</div>
-  <button class="big" type="button" disabled aria-disabled="true">크랙에서 플레이 · 공개 예정</button>
-  <p>접선 대기 중. 공개하면 이 단추가 열립니다.</p>
-</section>
+<figure><img src="images/hero.webp" alt="밤의 산등성이를 따라 이어진 울타리와 투광등" width="880" height="1100"><figcaption><b>울타리</b><span>7년째 밤마다 꺼진 적 없는 불. 어딘가에 구멍이 있습니다.</span></figcaption></figure>
 </div>
+<div class="strip"><div class="wrap"><div><b>20</b><span>등장인물</span></div><div><b>8</b><span>공고</span></div><div><b>10</b><span>다니실 곳</span></div><div><b>10</b><span>결말</span></div></div></div>
+</section>
 
-<footer>본 안내문은 가상의 이야기를 소개합니다. 등장하는 지역, 발전소, 기업, 기관, 사건, 인물은 지어낸 것이며 실제 원자력발전소, 지진, 기업, 단체와 관계가 없습니다. 등장인물은 전원 성인입니다.<p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p></footer>
+<section class="sec" id="world"><div class="wrap">
+<div class="sec-head"><div><span class="idx">01 / THE NOTICE</span><h2>울타리 안쪽에서 사람을 구합니다<span class="dot">.</span></h2></div><p>세상에 알려진 것까지만 적습니다.</p></div>
+<div class="cols" style="--n:2">
+<div class="prose lead">
+<p>7년 전 지진으로 솔목 원자력발전소가 무너졌습니다. 해안의 군 하나가 통째로 출입 금지가 되었습니다. 울타리 밖 한국은 멀쩡합니다. 휴대폰이 터지고, 택배가 오고, 뉴스는 다른 이야기를 합니다.</p>
+<p>군 경계를 따라 울타리가 섰습니다. 7년째 밤마다 투광등이 켜집니다. 공식 발표는 자연재해, 사망 41명, 실종 0명입니다.</p>
+<p>울타리 안에서는 '열매'라 부르는 이상한 물건이 맺힙니다. 빛과 무게와 온도가 제멋대로이고, 바깥에서는 비싸게 팔립니다. 들고 나오는 것은 불법입니다. 그래서 사람이 필요합니다.</p>
+</div>
+<div class="prose">
+<h3>어쩌다 이렇게 되었나</h3>
+<p>지진 날 밤, 사람들은 하룻밤 사이에 버스를 타고 떠났습니다. 빨래는 마당에 걸린 채로, 시계는 그 시각에 멈춘 채로 남았습니다.</p>
+<p>발전소를 운영하던 다온동력공사는 사고수습연구원(수습원)을 세웠습니다. 수습원의 발표문은 해마다 조금씩 고쳐 다시 나오지만 숫자는 바뀌지 않았습니다. 그해 울타리가 섰고, 지키는 일은 울타리안전이라는 외주 업체가 맡았습니다.</p>
+<p>알려지기로는 지진 뒤 몇 달이 지나 울타리 안에서 열매가 맺히기 시작했습니다. 그때부터 울타리에 구멍이 났습니다. 물리가 어긋난 자리가 있어서 빗물이 떠 있고, 소리가 거꾸로 감기고, 같은 길로 되돌아옵니다. 여진이 지나가면 길이 바뀌고 새 열매가 맺힙니다.</p>
+</div>
+</div>
+<h3 style="margin-top:2.4rem">채집꾼은 어떻게 사나</h3>
+<div class="cols" style="--n:3">
+<div class="box"><span class="k">MONEY</span><h3>돈</h3><p>만 원 단위로 셉니다. 신입의 운반 한 번은 십만 원에서 삼십만 원쯤, 깊은 곳의 열매는 훨씬 비쌉니다. 울타리 구멍을 지나는 값, 장비, 약, 방값이 그만큼 빠집니다. 쉼터의 값은 돈이 아니라 장작입니다.</p></div>
+<div class="box"><span class="k">DAY</span><h3>하루</h3><p>바깥에서 고용주를 만나고, 해 뜨기 전 울타리를 넘고, 안쪽에서 일하고, 해 지면 쉼터나 남은말에서 잡니다. 일이 끝나면 조용한 날 하루이틀은 한두 줄로 건너뛰고 다음 일로 갑니다.</p></div>
+<div class="box"><span class="k">SIGNAL</span><h3>연락</h3><p>읍내까지는 바깥과 다르지 않습니다. 휴대폰은 첫째 고개까지 터지고, 그 안쪽에서는 무전기와 고함으로 연락합니다. 여진은 이틀에 한 번쯤 예고 없이 옵니다.</p></div>
+</div>
+<h3 style="margin-top:2.4rem">이 구역의 말</h3>
+<div class="cols" style="--n:3"><div class="box word"><h4>안쪽, 바깥</h4><p>울타리 안과 밖. 바깥은 멀쩡합니다.</p></div><div class="box word"><h4>울타리</h4><p>봉쇄선. 그리고 그걸 지키는 외주 업체.</p></div><div class="box word"><h4>열매</h4><p>구역에서 맺히는 이상한 물건. 바깥에서 비쌉니다.</p></div><div class="box word"><h4>고장 난 자리</h4><p>물리가 어긋난 곳. 흙을 던져 봅니다.</p></div><div class="box word"><h4>여진</h4><p>오면 길이 바뀌고 새 열매가 맺힙니다. 구역의 시계.</p></div><div class="box word"><h4>고개</h4><p>첫째, 둘째, 셋째. 깊을수록 비싸고 위험합니다.</p></div><div class="box word"><h4>쉼터</h4><p>첫째 고개의 모닥불. 누구든 여기서는 싸우지 않습니다.</p></div><div class="box word"><h4>돌아온 횟수</h4><p>채집꾼을 재는 단위. &quot;세 번 돌아오면 이름 외워 줄게.&quot;</p></div><div class="box word"><h4>신입</h4><p>당신.</p></div></div>
+</div></section>
 
-<script>
-(function(){
-  // 입장: 단추 하나. 가려진 여덟 줄이 차례로 또렷해지고 본문이 열린다
-  var gate=document.getElementById('gate'),btn=document.getElementById('open');
-  var items=document.querySelectorAll('#posts li');
-  var quick=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  document.body.style.overflow='hidden';
-  function done(){gate.classList.add('out');document.body.style.overflow='';setTimeout(function(){gate.style.display='none'},750)}
-  btn.addEventListener('click',function(){
-    btn.disabled=true;
-    if(quick){items.forEach(function(li){li.classList.add('on')});done();return}
-    items.forEach(function(li,i){setTimeout(function(){li.classList.add('on')},i*110)});
-    setTimeout(done,items.length*110+550);
-  });
+<section class="sec" id="factions"><div class="wrap">
+<div class="sec-head"><div><span class="idx">02 / EMPLOYERS</span><h2>공고 여덟, 그리고 쉼터<span class="dot">.</span></h2></div><p>주소 없는 게시판에 글이 여덟 개. 이름을 누르면 첫날 만나는 사람이 보입니다.</p></div>
+<ul class="board"><li><span class="no">①</span><div><b>다온동력공사 수습원</b><p>시료 운반. 생존 확률 공개함.</p></div><button type="button" class="meet" data-p="ki-yura"><small>첫날 만나는 사람</small>기유라<span>확률로 말하는 연구원</span></button></li><li><span class="no">②</span><div><b>울타리안전</b><p>수색 보조·유해 수습. 세 번 돌아오면 정식 채용.</p></div><button type="button" class="meet" data-p="do-haeseong"><small>첫날 만나는 사람</small>도해성<span>다 믿는 수색조원</span></button></li><li><span class="no">③</span><div><b>익명 변호인</b><p>단층 보고서 원본 회수. 불법임을 미리 알림.</p></div><button type="button" class="meet" data-p="je-hajun"><small>첫날 만나는 사람</small>제하준<span>불법도 고지부터 하는 변호사</span></button></li><li><span class="no">④</span><div><b>고물상</b><p>짐꾼 구함. 경력 무관. 운 좋은 사람.</p></div><button type="button" class="meet" data-p="chae-dasom"><small>첫날 만나는 사람</small>채다솜<span>소문난 에이스 운반책</span></button></li><li><span class="no">⑤</span><div><b>남은말</b><p>위패와 사진 찾아 줄 사람. 밥과 방 있음.</p></div><button type="button" class="meet" data-p="seok-uram"><small>첫날 만나는 사람</small>석우람<span>높임을 모르는 사냥꾼</span></button></li><li><span class="no">⑥</span><div><b>땅울림회</b><p>순례 동행. 땅의 말을 들을 줄 아는 분.</p></div><button type="button" class="meet" data-p="an-saebyeok"><small>첫날 만나는 사람</small>안새벽<span>땅의 말을 듣는 인솔자</span></button></li><li><span class="no">⑦</span><div><b>1인 매체</b><p>발전소까지 동행 촬영. 카메라 지급.</p></div><button type="button" class="meet" data-p="oh-narae"><small>첫날 만나는 사람</small>오나래<span>취미부터 묻는 코디네이터</span></button></li><li><span class="no">⑧</span><div><b>B2 · 올린 곳 없음</b><p>발전소 지하 2층의 서류. 보수는 부르는 대로.</p></div><button type="button" class="meet" data-p="ra-sein"><small>첫날 만나는 사람</small>라세인<span>B2의 연락책</span></button></li></ul>
+<h3 style="margin-top:2.4rem">여덟 곳이 쥔 것, 바라는 것</h3>
+<div class="cols" style="--n:3"><article class="box fac" style="--fc:#e2c85a"><img class="em" src="images/faction/caution.png" alt="" width="44" height="44"><h3>다온동력공사 사고수습연구원</h3><dl><dt>쥔 것</dt><dd>열매를 연구할 수 있는 단 하나의 허가, 발표문</dd><dt>바라는 것</dt><dd>열매 연구와 봉쇄를 지키는 것</dd></dl><p class="muted">울타리안전의 발주처. 고물상을 단속하라고 합니다. 소송연대와는 법정의 적입니다.</p><div class="more"><button type="button" class="linkbtn" data-goto-f="inst">수습원 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#96a06e"><img class="em" src="images/faction/fence.png" alt="" width="44" height="44"><h3>울타리안전</h3><dl><dt>쥔 것</dt><dd>울타리, 초소, 투광등, 유해 수습</dd><dt>바라는 것</dt><dd>해마다 봉쇄 계약을 다시 따는 것</dd></dl><p class="muted">수습원의 하청. 고물상과는 뇌물로 길을 여는 사이라 서로 필요해서 더 미워합니다. 남은말과는 쫓고 숨는 사이입니다.</p><div class="more"><button type="button" class="linkbtn" data-goto-f="fence">울타리 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#aaaaaf"><img class="em" src="images/faction/people.png" alt="" width="44" height="44"><h3>솔목 피해자 소송연대</h3><dl><dt>쥔 것</dt><dd>피해자들의 이름과 7년의 기다림</dd><dt>바라는 것</dt><dd>단층 보고서 원본을 찾아 법정에 내는 것</dd></dl><p class="muted">기자와 같은 쪽이지만 서로 잘 믿지 않습니다.</p><div class="more"><button type="button" class="linkbtn" data-goto-f="union">소송연대 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#d0644e"><img class="em" src="images/faction/magnet.png" alt="" width="44" height="44"><h3>고물상</h3><dl><dt>쥔 것</dt><dd>바깥 판로와 열매 장부</dd><dt>바라는 것</dt><dd>열매를 바깥에 파는 것</dd></dl><p class="muted">울타리와 뇌물로 묶여 있습니다. 수습원은 이들을 단속하라고 요구합니다.</p><div class="more"><button type="button" class="linkbtn" data-goto-f="scrap">고물상 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#b07ab0"><img class="em" src="images/faction/house.png" alt="" width="44" height="44"><h3>남은말</h3><dl><dt>쥔 것</dt><dd>떠나지 않은 사람들의 마을, 안쪽의 길눈</dd><dt>바라는 것</dt><dd>떠나지 않고 사는 것, 떠난 이웃의 위패와 사진을 돌려주는 것</dd></dl><p class="muted">순례자들이 무덤 땅을 밟아 다투지만, 그들에게도 밥을 줍니다.</p><div class="more"><button type="button" class="linkbtn" data-goto-f="namun">남은말 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#be9669"><img class="em" src="images/faction/quake.png" alt="" width="44" height="44"><h3>땅울림회</h3><dl><dt>쥔 것</dt><dd>무너진 보건지소의 제단과 순례 길</dd><dt>바라는 것</dt><dd>땅의 소리를 들으러 가는 것</dd></dl><p class="muted">바깥에서는 사이비라 부릅니다. 소문과 다르다는 말도 있습니다.</p><div class="more"><button type="button" class="linkbtn" data-goto-f="ttang">땅울림회 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#d2af46"><img class="em" src="images/faction/lens.png" alt="" width="44" height="44"><h3>1인 매체</h3><dl><dt>쥔 것</dt><dd>카메라와 수첩</dd><dt>바라는 것</dt><dd>발전소까지 가서 확인된 것만 쓰는 것</dd></dl><p class="muted">소송연대와 같은 쪽이지만 서로 잘 믿지 않습니다.</p><div class="more"><button type="button" class="linkbtn" data-goto-f="press">기자 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#a86aa0"><img class="em" src="images/faction/floors.png" alt="" width="44" height="44"><h3>의뢰인 B2</h3><dl><dt>쥔 것</dt><dd>알 수 없음</dd><dt>바라는 것</dt><dd>발전소 지하 2층의 서류</dd></dl><p class="muted">얼굴을 아는 사람이 없습니다. 연락책만 나옵니다.</p><div class="more"><button type="button" class="linkbtn" data-goto-f="b2">B2 사람들 보기 ↗</button></div></article><article class="box fac" style="--fc:#c8ae88"><img class="em" src="images/faction/fire.png" alt="" width="44" height="44"><h3>첫째 고개 쉼터</h3><dl><dt>쥔 것</dt><dd>첫째 고개의 모닥불과 구역의 소식</dd><dt>바라는 것</dt><dd>누구든 여기서는 싸우지 않는 것</dd></dl><p class="muted">어느 곳에도 속하지 않습니다. 세력이 달라도 모닥불 앞에서는 싸우지 않습니다.</p><div class="more"><button type="button" class="linkbtn" data-goto-f="shelter">쉼터 사람들 보기 ↗</button></div></article></div>
+<p class="callout">당신은 주소 없는 게시판의 공고를 보고 솔목군 경계 밖 읍내에 온 신입 채집꾼입니다. 고른 공고의 고용주 편에서 시작하지만, 다른 곳도 신입을 끌어가려 합니다. 열매를 따서 팔고 돌아오기만 해도 되고, 7년 전 발표가 어디서부터 틀렸는지 쫓아도 됩니다.</p>
+</div></section>
 
-  // 사람들
-  var C={'수습원':'#e6c84a','울타리':'#8f956a','소송연대':'#9aa0a8','고물상':'#c0604a','남은말':'#a45c84','땅울림회':'#a58a66','기자':'#c9a23a','B2':'#8a5ab0','쉼터':'#e08a3c'};
-  var P=[
-   ['기유라',34,'수습원','확률로 말하는 연구원','"운반 단위님, 생존 확률 61퍼센트! 지난주보다 올랐어요."'],
-   ['황보진',43,'수습원','숫자와 공식 문구로 말하는 대변인','"사망 41명, 실종 0명. 그 밖의 질문엔 답하지 않습니다."'],
-   ['반태경',46,'울타리','이름은 세 번 뒤에 외우는 소장','"세 번 돌아오면 이름 외워 줄게. 그 전엔 신입."'],
-   ['도해성',25,'울타리','다 믿는 수색조원','"아 진짜요? 저기 밟으면 안 돼요? …이미 밟았는데요."'],
-   ['염수혁',39,'울타리','돈 받고 뒤따라오는 경계원','"돈 놓고 가. …그 길 말고. 그 길은 내가 가."'],
-   ['우정례',53,'소송연대','7년을 기다린 대표','"천천히 말씀하세요. 하루 더 기다려도 돼요."'],
-   ['제하준',30,'소송연대','불법도 고지부터 하는 변호사','"먼저 고지하겠습니다. 이 부탁은 불법입니다."'],
-   ['육상현',49,'고물상','값을 한 번만 부르는 고물상','"값은 한 번만 부를 거야. 차는 그다음이고."'],
-   ['채다솜',29,'고물상','소문난 에이스 운반책','"잘 봐, 이 길은 눈 감고도… 잠깐, 여기 벽 있었나?"'],
-   ['소은결',33,'고물상','열매를 날씨로 감정하는 감정사','"이건 외로운 오후네요. 외로운 건 비싸요."'],
-   ['옥선화',44,'남은말','외지인 안 받는 이장','"누가 오라 캤나. …불은 내가 땐 거 아이다."'],
-   ['석우람',31,'남은말','높임을 모르는 사냥꾼','"가자. 저기 새가 안 운다. 안 간다."'],
-   ['편재희',35,'남은말','짐부터 드는 목수','"제가 들죠. 손님은 빈손으로 오세요."'],
-   ['안새벽',24,'땅울림회','땅의 말을 듣는 인솔자','"오늘은 땅이 기분이 나빠. 이쪽으로 걸어."'],
-   ['명도원',50,'땅울림회','소문이 나쁜 지도자','"소문이 그렇다면 그렇겠지. 자네는 무얼 보았나."'],
-   ['공재형',45,'기자','확인 안 된 건 안 쓰는 기자','"확인 안 된 건 말 안 해. 너도 하지 마."'],
-   ['오나래',26,'기자','취미부터 묻는 코디네이터','"헐, 신입이야? 취미 맞혀 볼게. 등산!"'],
-   ['라세인',31,'B2','B2의 연락책','"당신은 왜 이 공고를 눌렀어요?"'],
-   ['두기범',28,'쉼터','허풍쟁이 채집꾼','"셋째 고개? 내 앞마당이지. 오늘은 무릎이 쑤셔서."'],
-   ['천서령',41,'쉼터','모닥불 곁의 1세대 채집꾼','"장작은 놓고 가. 그건 아무래도 좋진 않네."']
-  ];
-  var list=document.getElementById('people-list'),fbox=document.getElementById('filters');
-  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
-  P.forEach(function(p){
-    var card=el('article','person');card.style.setProperty('--c',C[p[2]]);card.dataset.fac=p[2];
-    var ph=el('a','ph');ph.href='images/people/'+p[0]+'.webp';ph.target='_blank';ph.rel='noopener';ph.setAttribute('aria-label',p[0]+' 인물 카드 크게 보기');
-    var im=new Image();im.src='images/people/'+p[0]+'.webp';im.alt=p[0]+' 인물 카드';im.width=912;im.height=624;im.loading='lazy';im.decoding='async';ph.appendChild(im);card.appendChild(ph);
-    var inn=el('div','in');
-    inn.appendChild(el('div','fac',p[2]));
-    var h=el('h4',null,p[0]);h.appendChild(el('span',null,p[1]));inn.appendChild(h);
-    inn.appendChild(el('p','one',p[3]));
-    inn.appendChild(el('p','say',p[4]));
-    card.appendChild(inn);list.appendChild(card);
-  });
-  var facs=['모두'].concat(Object.keys(C));
-  facs.forEach(function(f,i){
-    var b=el('button',null,f);b.type='button';b.setAttribute('aria-pressed',i===0?'true':'false');
-    b.addEventListener('click',function(){
-      fbox.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});
-      b.setAttribute('aria-pressed','true');
-      list.querySelectorAll('.person').forEach(function(c){c.hidden=!(f==='모두'||c.dataset.fac===f)});
-    });
-    fbox.appendChild(b);
-  });
-})();
-</script>
+<section class="sec" id="people"><div class="wrap">
+<div class="sec-head"><div><span class="idx">03 / PERSONNEL</span><h2>울타리 안팎에서 만날 사람들<span class="dot">.</span></h2></div><p>스무 명은 모두 성인이고, 누구와도 로맨스가 됩니다. 카드를 누르면 자세히 보입니다.</p></div>
+<div class="tools"><div class="filters" role="group" aria-label="세력으로 거르기"><button type="button" data-f="all" aria-pressed="true">전체<b>20</b></button><button type="button" data-f="inst" aria-pressed="false">수습원<b>2</b></button><button type="button" data-f="fence" aria-pressed="false">울타리<b>3</b></button><button type="button" data-f="union" aria-pressed="false">소송연대<b>2</b></button><button type="button" data-f="scrap" aria-pressed="false">고물상<b>3</b></button><button type="button" data-f="namun" aria-pressed="false">남은말<b>3</b></button><button type="button" data-f="ttang" aria-pressed="false">땅울림회<b>2</b></button><button type="button" data-f="press" aria-pressed="false">기자<b>2</b></button><button type="button" data-f="b2" aria-pressed="false">B2<b>1</b></button><button type="button" data-f="shelter" aria-pressed="false">쉼터<b>2</b></button></div>
+<label class="search"><span class="sr">이름·직책·맡은 일로 찾기</span><input id="psearch" type="search" placeholder="이름, 직책, 맡은 일로 찾기"><span class="count" id="pcount" aria-live="polite">20 / 20</span></label></div>
+<ul class="people"><li data-f="inst" data-q="기유라 수석연구원 다온동력공사 사고수습연구원 수습원 울타리 옆 전진 기지 열매 분류·고장 계측 괴짜 겁 없음 숫자"><button type="button" class="pcard" data-p="ki-yura" aria-haspopup="dialog"><span class="ph"><img src="images/people/ki-yura.webp" alt="기유라 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>기유라</b><span class="tag"><img src="images/faction/caution.png" alt="" width="14" height="14">수습원</span></span><span class="role">수석연구원 · 34세 · 여</span><span class="line">위험을 확률로 재는 연구원. 열매에게는 존댓말을 씁니다.</span></button></li><li data-f="inst" data-q="황보진 대외협력실장 다온동력공사 사고수습연구원 수습원 읍내 사무소 발표문·언론 대응 냉정함 공식 문구 통보"><button type="button" class="pcard" data-p="hwangbo-jin" aria-haspopup="dialog"><span class="ph"><img src="images/people/hwangbo-jin.webp" alt="황보진 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>황보진</b><span class="tag"><img src="images/faction/caution.png" alt="" width="14" height="14">수습원</span></span><span class="role">대외협력실장 · 43세 · 남</span><span class="line">말끝을 숫자와 공식 문구로 맺는 대변인. 구역에는 들어오지 않습니다.</span></button></li><li data-f="fence" data-q="반태경 현장소장 울타리안전 울타리 울타리 초소 수색·유해 수습 지휘 무뚝뚝함 보스 셈"><button type="button" class="pcard" data-p="ban-taegyeong" aria-haspopup="dialog"><span class="ph"><img src="images/people/ban-taegyeong.webp" alt="반태경 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>반태경</b><span class="tag"><img src="images/faction/fence.png" alt="" width="14" height="14">울타리</span></span><span class="role">현장소장 · 46세 · 여</span><span class="line">사람을 &#x27;몇 번 돌아왔나&#x27;로 재는 현장소장.</span></button></li><li data-f="fence" data-q="도해성 수색조원 울타리안전 울타리 울타리 3번 초소 수색·운반 힘보 순진함 밝음"><button type="button" class="pcard" data-p="do-haeseong" aria-haspopup="dialog"><span class="ph"><img src="images/people/do-haeseong.webp" alt="도해성 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>도해성</b><span class="tag"><img src="images/faction/fence.png" alt="" width="14" height="14">울타리</span></span><span class="role">수색조원 · 25세 · 남</span><span class="line">시키는 말을 다 믿는 수색조원. 무거운 일에 먼저 손을 듭니다.</span></button></li><li data-f="fence" data-q="염수혁 고참 경계원 울타리안전 울타리 울타리 구멍 경계·울타리 구멍 과보호 시큰둥 뒤따름"><button type="button" class="pcard" data-p="yeom-suhyeok" aria-haspopup="dialog"><span class="ph"><img src="images/people/yeom-suhyeok.webp" alt="염수혁 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>염수혁</b><span class="tag"><img src="images/faction/fence.png" alt="" width="14" height="14">울타리</span></span><span class="role">고참 경계원 · 39세 · 남</span><span class="line">돈을 받고 울타리 구멍을 열어 주고, 몰래 뒤따라오는 경계원.</span></button></li><li data-f="union" data-q="우정례 대표 솔목 피해자 소송연대 소송연대 읍내 소송연대 사무실 피해자 가족 모으기 외유내강 조용함 끈기"><button type="button" class="pcard" data-p="woo-jeongrye" aria-haspopup="dialog"><span class="ph"><img src="images/people/woo-jeongrye.webp" alt="우정례 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>우정례</b><span class="tag"><img src="images/faction/people.png" alt="" width="14" height="14">소송연대</span></span><span class="role">대표 · 53세 · 여</span><span class="line">7년을 기다린 소송연대 대표. 화를 내지 않습니다.</span></button></li><li data-f="union" data-q="제하준 변호사 솔목 피해자 소송연대 소송연대 읍내 소송연대 사무실 소송·증거·진술서 존댓말 반듯함 고지"><button type="button" class="pcard" data-p="je-hajun" aria-haspopup="dialog"><span class="ph"><img src="images/people/je-hajun.webp" alt="제하준 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>제하준</b><span class="tag"><img src="images/faction/people.png" alt="" width="14" height="14">소송연대</span></span><span class="role">변호사 · 30세 · 남</span><span class="line">불법인 부탁도 고지부터 하는 변호사.</span></button></li><li data-f="scrap" data-q="육상현 우두머리 고물상 고물상 군 경계 고물상 열매 유통·바깥 판로 도덕적 회색 느긋함 정중함"><button type="button" class="pcard" data-p="yuk-sanghyeon" aria-haspopup="dialog"><span class="ph"><img src="images/people/yuk-sanghyeon.webp" alt="육상현 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>육상현</b><span class="tag"><img src="images/faction/magnet.png" alt="" width="14" height="14">고물상</span></span><span class="role">우두머리 · 49세 · 남</span><span class="line">값을 한 번만 부르는 고물상 우두머리. 거래가 끝나면 차를 따라 줍니다.</span></button></li><li data-f="scrap" data-q="채다솜 에이스 운반책 고물상 고물상 고물상 마당 열매 운반 허당 자신만만 의리"><button type="button" class="pcard" data-p="chae-dasom" aria-haspopup="dialog"><span class="ph"><img src="images/people/chae-dasom.webp" alt="채다솜 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>채다솜</b><span class="tag"><img src="images/faction/magnet.png" alt="" width="14" height="14">고물상</span></span><span class="role">에이스 운반책 · 29세 · 여</span><span class="line">소문난 에이스 운반책. 멋있게 선언하고, 바로 실수합니다.</span></button></li><li data-f="scrap" data-q="소은결 감정사 고물상 고물상 고물상 안쪽 방 열매 감정 사차원 느릿함 정직"><button type="button" class="pcard" data-p="so-eungyeol" aria-haspopup="dialog"><span class="ph"><img src="images/people/so-eungyeol.webp" alt="소은결 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>소은결</b><span class="tag"><img src="images/faction/magnet.png" alt="" width="14" height="14">고물상</span></span><span class="role">감정사 · 33세 · 남</span><span class="line">열매를 날씨와 기분으로 감정하는 감정사.</span></button></li><li data-f="namun" data-q="옥선화 이장 남은말 남은말 둘째 고개 남은말 마을 살림·농사 츤데레 퉁명함 사투리"><button type="button" class="pcard" data-p="ok-seonhwa" aria-haspopup="dialog"><span class="ph"><img src="images/people/ok-seonhwa.webp" alt="옥선화 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>옥선화</b><span class="tag"><img src="images/faction/house.png" alt="" width="14" height="14">남은말</span></span><span class="role">이장 · 44세 · 여</span><span class="line">외지인은 안 받는다면서 빈방을 데워 두는 이장.</span></button></li><li data-f="namun" data-q="석우람 사냥꾼·길잡이 남은말 남은말 둘째 고개 남은말 길잡이·사냥 야성 과묵 길눈"><button type="button" class="pcard" data-p="seok-uram" aria-haspopup="dialog"><span class="ph"><img src="images/people/seok-uram.webp" alt="석우람 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>석우람</b><span class="tag"><img src="images/faction/house.png" alt="" width="14" height="14">남은말</span></span><span class="role">사냥꾼·길잡이 · 31세 · 남</span><span class="line">높임을 모르는 사냥꾼. 구역의 길을 몸으로 압니다.</span></button></li><li data-f="namun" data-q="편재희 목수 남은말 남은말 둘째 고개 남은말 빈집 고치기 왕자님 털털함 깍듯함"><button type="button" class="pcard" data-p="pyeon-jaehui" aria-haspopup="dialog"><span class="ph"><img src="images/people/pyeon-jaehui.webp" alt="편재희 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>편재희</b><span class="tag"><img src="images/faction/house.png" alt="" width="14" height="14">남은말</span></span><span class="role">목수 · 35세 · 여</span><span class="line">짐부터 드는 목수. 구역 한가운데서도 에스코트를 합니다.</span></button></li><li data-f="ttang" data-q="안새벽 순례 인솔자 땅울림회 땅울림회 순례 길 순례자 인솔 불가사의 순함 꿈꾸는 말투"><button type="button" class="pcard" data-p="an-saebyeok" aria-haspopup="dialog"><span class="ph"><img src="images/people/an-saebyeok.webp" alt="안새벽 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>안새벽</b><span class="tag"><img src="images/faction/quake.png" alt="" width="14" height="14">땅울림회</span></span><span class="role">순례 인솔자 · 24세 · 여</span><span class="line">땅의 말을 듣는다는 순례 인솔자.</span></button></li><li data-f="ttang" data-q="명도원 지도자 땅울림회 땅울림회 순례 길 순례자 치료 온화함 말수 적음 의사"><button type="button" class="pcard" data-p="myeong-dowon" aria-haspopup="dialog"><span class="ph"><img src="images/people/myeong-dowon.webp" alt="명도원 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>명도원</b><span class="tag"><img src="images/faction/quake.png" alt="" width="14" height="14">땅울림회</span></span><span class="role">지도자 · 50세 · 남</span><span class="line">소문이 나쁜 지도자. 해명하지 않습니다.</span></button></li><li data-f="press" data-q="공재형 탐사 기자 1인 매체 기자 읍내 취재·기사 원칙 고지식 집요함"><button type="button" class="pcard" data-p="gong-jaehyeong" aria-haspopup="dialog"><span class="ph"><img src="images/people/gong-jaehyeong.webp" alt="공재형 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>공재형</b><span class="tag"><img src="images/faction/lens.png" alt="" width="14" height="14">기자</span></span><span class="role">탐사 기자 · 45세 · 남</span><span class="line">확인 안 된 건 쓰지 않는 기자.</span></button></li><li data-f="press" data-q="오나래 현장 코디네이터 1인 매체 기자 읍내 섭외·동선 상냥한 갸루 붙임성 발이 넓음"><button type="button" class="pcard" data-p="oh-narae" aria-haspopup="dialog"><span class="ph"><img src="images/people/oh-narae.webp" alt="오나래 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>오나래</b><span class="tag"><img src="images/faction/lens.png" alt="" width="14" height="14">기자</span></span><span class="role">현장 코디네이터 · 26세 · 여</span><span class="line">처음 보는 사람의 취미부터 맞히려 드는 코디네이터.</span></button></li><li data-f="b2" data-q="라세인 연락책 의뢰인 B2 B2 읍내 모텔 보수 전달·경로 정보 팜 파탈 느릿함 되묻기"><button type="button" class="pcard" data-p="ra-sein" aria-haspopup="dialog"><span class="ph"><img src="images/people/ra-sein.webp" alt="라세인 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>라세인</b><span class="tag"><img src="images/faction/floors.png" alt="" width="14" height="14">B2</span></span><span class="role">연락책 · 31세 · 여</span><span class="line">의뢰인 B2의 연락책. 질문에 질문으로 답합니다.</span></button></li><li data-f="shelter" data-q="두기범 채집꾼 첫째 고개 쉼터 쉼터 첫째 고개 쉼터 쉼터 소식통 허풍 우소데레 소식통"><button type="button" class="pcard" data-p="du-gibeom" aria-haspopup="dialog"><span class="ph"><img src="images/people/du-gibeom.webp" alt="두기범 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>두기범</b><span class="tag"><img src="images/faction/fire.png" alt="" width="14" height="14">쉼터</span></span><span class="role">채집꾼 · 28세 · 남</span><span class="line">모닥불의 허풍쟁이. 무용담은 할 때마다 커집니다.</span></button></li><li data-f="shelter" data-q="천서령 쉼터 주인 첫째 고개 쉼터 쉼터 첫째 고개 쉼터 쉼터 운영 나른함 다 봄 중립"><button type="button" class="pcard" data-p="cheon-seoryeong" aria-haspopup="dialog"><span class="ph"><img src="images/people/cheon-seoryeong.webp" alt="천서령 인물 카드" loading="lazy" width="912" height="624"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>천서령</b><span class="tag"><img src="images/faction/fire.png" alt="" width="14" height="14">쉼터</span></span><span class="role">쉼터 주인 · 41세 · 여</span><span class="line">모닥불 곁에서 조는 1세대 채집꾼. 쉼터의 값은 장작입니다.</span></button></li></ul>
+<p class="empty" id="pempty" hidden>찾는 사람이 없습니다.</p>
+<p class="note">누구에게나 사정이 하나씩 있습니다. 공고에는 적지 않습니다. 당신의 성별은 자유이고, 누구와 엮일지는 당신이 고릅니다.</p>
+</div></section>
+
+<section class="sec" id="roles"><div class="wrap">
+<div class="sec-head"><div><span class="idx">04 / APPLICANTS</span><h2>이런 지원자도 있습니다<span class="dot">.</span></h2></div><p>아래 셋은 지원서를 미리 채운 보기입니다. 그대로 쓰셔도 되고, 지원서에 무엇이든 직접 적으셔도 됩니다.</p></div>
+<div class="cols" style="--n:3"><article class="box role-card"><div class="pic"><img src="images/places/scrapyard.webp" alt="" loading="lazy"></div><div class="body"><span class="k">01 · COURIER</span><h3>빚이 있는 택배 기사</h3><b>공고 ④ 고물상. 운 하나 믿고 짐을 지러 온 사람.</b><p>무거운 짐을 오래 지고 길눈이 밝습니다. 빚이 있어서 &#x27;경력 무관, 운 좋은 사람&#x27;에 눌렀습니다. 고물상 마당에서 에이스 운반책이 기다립니다.</p><pre>공고: ④
+나이 / 성별: 29 / 남
+하던 일: 택배 기사
+기술: 무거운 짐 오래 지기, 길눈
+소지품: 헤드랜턴, 생수 두 병, 목장갑, 보조배터리
+누른 이유: 빚</pre><p class="say">“운 좋은 사람이면 됩니다. 제가 그래요.”</p><p class="flow">고물상 마당 → 첫 운반 → 열매 값</p><button type="button" class="linkbtn" data-goto-f="scrap">고물상 사람들 만나기 ↗</button></div></article><article class="box role-card"><div class="pic"><img src="images/places/fence.webp" alt="" loading="lazy"></div><div class="body"><span class="k">02 · MEDIC</span><h3>두고 온 사람이 있는 응급구조사</h3><b>공고 ② 울타리안전. 세 번 돌아오면 정식 채용.</b><p>응급처치와 들것 나르기를 합니다. 울타리 안쪽에 두고 온 사람이 있어서 수색 보조에 지원했습니다. 새벽 3번 초소에서 수색조원이 기다립니다.</p><pre>공고: ②
+나이 / 성별: 34 / 여
+하던 일: 응급구조사
+기술: 응급처치, 들것 나르기
+소지품: 구급 가방, 손전등, 무전기
+누른 이유: 거기 두고 온 사람이 있어서</pre><p class="say">“세 번이면 되죠? 돌아올게요.”</p><p class="flow">3번 초소 → 수색조 → 세 번 돌아오기</p><button type="button" class="linkbtn" data-goto-f="fence">울타리 사람들 만나기 ↗</button></div></article><article class="box role-card"><div class="pic"><img src="images/places/motel.webp" alt="" loading="lazy"></div><div class="body"><span class="k">03 · GEOLOGIST</span><h3>발표가 이상하다는 지질학 대학원생</h3><b>공고 ⑧ B2. 보수는 부르는 대로.</b><p>지도를 읽고 시료를 다룰 줄 압니다. 7년 전 발표가 이상하다고 생각해 정체 모를 공고를 눌렀습니다. 그날 밤 모텔 로비로 연락책이 옵니다.</p><pre>공고: ⑧
+나이 / 성별: 26 / 여
+하던 일: 지질학 대학원생
+기술: 지도 읽기, 시료 다루기
+소지품: 노트북, 지형도, 줄자, 비닐봉지
+누른 이유: 7년 전 발표가 이상해서</pre><p class="say">“보수는 부르는 대로라고요? 먼저 묻고 싶은 게 있어요.”</p><p class="flow">모텔 로비 → 연락책 → 지하 2층</p><button type="button" class="linkbtn" data-goto-f="b2">B2 사람들 만나기 ↗</button></div></article></div>
+</div></section>
+
+<section class="sec" id="places"><div class="wrap">
+<div class="sec-head"><div><span class="idx">05 / AREA GUIDE</span><h2>다니실 곳<span class="dot">.</span></h2></div><p>바깥에서 안쪽으로. 깊을수록 비싸고 위험합니다. 이름을 누르면 그 사람이 보입니다.</p></div>
+<div class="ptabs" role="tablist" aria-label="장소"><button type="button" role="tab" data-place="motel" aria-selected="false" aria-controls="pl-motel"><small>바깥</small>경계 밖 읍내</button><button type="button" role="tab" data-place="scrapyard" aria-selected="false" aria-controls="pl-scrapyard"><small>바깥</small>군 경계 고물상</button><button type="button" role="tab" data-place="fence" aria-selected="true" aria-controls="pl-fence"><small>울타리</small>초소와 투광등</button><button type="button" role="tab" data-place="base" aria-selected="false" aria-controls="pl-base"><small>울타리</small>수습원 전진 기지</button><button type="button" role="tab" data-place="shelter" aria-selected="false" aria-controls="pl-shelter"><small>첫째 고개</small>쉼터</button><button type="button" role="tab" data-place="namunmal" aria-selected="false" aria-controls="pl-namunmal"><small>둘째 고개</small>남은말</button><button type="button" role="tab" data-place="altar" aria-selected="false" aria-controls="pl-altar"><small>둘째 고개</small>보건지소 제단</button><button type="button" role="tab" data-place="pass3" aria-selected="false" aria-controls="pl-pass3"><small>셋째 고개</small>멈춘 읍</button><button type="button" role="tab" data-place="plant" aria-selected="false" aria-controls="pl-plant"><small>셋째 고개 너머</small>솔목 원자력발전소</button><button type="button" role="tab" data-place="b2" aria-selected="false" aria-controls="pl-b2"><small>발전소 지하</small>지하 2층</button></div>
+<div class="place" role="tabpanel" id="pl-motel" data-place="motel"><figure><img src="images/places/motel.webp" alt="경계 밖 읍내" width="1280" height="533"></figure><div><div class="area">바깥</div><h3>경계 밖 읍내</h3><p>군 경계에서 4킬로미터 떨어진 읍내입니다. 모텔, 철물점, 버스 터미널, 소송연대 사무실이 있습니다. 모텔 창밖으로 산등성이를 따라 울타리 불빛이 보입니다. 이야기는 이 읍내의 모텔 방에서 시작합니다.</p><p class="callout">자주 보이는 사람</p><div class="who"><button type="button" data-p="je-hajun">제하준</button><button type="button" data-p="woo-jeongrye">우정례</button><button type="button" data-p="hwangbo-jin">황보진</button><button type="button" data-p="oh-narae">오나래</button><button type="button" data-p="gong-jaehyeong">공재형</button><button type="button" data-p="ra-sein">라세인</button></div></div></div><div class="place" role="tabpanel" id="pl-scrapyard" data-place="scrapyard"><figure><img src="images/places/scrapyard.webp" alt="군 경계 고물상" width="1280" height="533"></figure><div><div class="area">바깥</div><h3>군 경계 고물상</h3><p>겉보기엔 그냥 고물상입니다. 새벽 마당에 짐꾼들이 모이고, 거래가 끝나면 차를 한 잔 내줍니다.</p><p class="callout">자주 보이는 사람</p><div class="who"><button type="button" data-p="yuk-sanghyeon">육상현</button><button type="button" data-p="chae-dasom">채다솜</button><button type="button" data-p="so-eungyeol">소은결</button></div></div></div><div class="place" role="tabpanel" id="pl-fence" data-place="fence"><figure><img src="images/places/fence.webp" alt="초소와 투광등" width="1280" height="533"></figure><div><div class="area">울타리</div><h3>초소와 투광등</h3><p>군 경계를 따라 선 울타리와 3번 초소. 밤마다 산등성이를 따라 하얀 불이 이어집니다. 어딘가에 구멍이 있습니다.</p><p class="callout">자주 보이는 사람</p><div class="who"><button type="button" data-p="ban-taegyeong">반태경</button><button type="button" data-p="do-haeseong">도해성</button><button type="button" data-p="yeom-suhyeok">염수혁</button></div></div></div><div class="place" role="tabpanel" id="pl-base" data-place="base"><figure><img src="images/places/base.webp" alt="수습원 전진 기지" width="1280" height="533"></figure><div><div class="area">울타리</div><h3>수습원 전진 기지</h3><p>울타리 옆의 조립식 건물과 흰 천막, 노란 차단봉. 연구실과 제염실이 있습니다. 시료가 여기로 들어옵니다.</p><p class="callout">자주 보이는 사람</p><div class="who"><button type="button" data-p="ki-yura">기유라</button></div></div></div><div class="place" role="tabpanel" id="pl-shelter" data-place="shelter"><figure><img src="images/places/shelter.webp" alt="쉼터" width="1280" height="533"></figure><div><div class="area">첫째 고개</div><h3>쉼터</h3><p>모닥불과 장작더미. 허풍과 농담이 여기서 납니다. 값은 돈이 아니라 장작입니다. 휴대폰은 여기까지 터집니다.</p><p class="callout">자주 보이는 사람</p><div class="who"><button type="button" data-p="cheon-seoryeong">천서령</button><button type="button" data-p="du-gibeom">두기범</button></div></div></div><div class="place" role="tabpanel" id="pl-namunmal" data-place="namunmal"><figure><img src="images/places/namunmal.webp" alt="남은말" width="1280" height="533"></figure><div><div class="area">둘째 고개</div><h3>남은말</h3><p>떠나지 않은 주민 몇십 명의 마을. 빈집마다 떠난 이웃들의 위패와 사진이 남아 있습니다. 외지인은 이장의 허락을 받아야 묵습니다.</p><p class="callout">자주 보이는 사람</p><div class="who"><button type="button" data-p="ok-seonhwa">옥선화</button><button type="button" data-p="seok-uram">석우람</button><button type="button" data-p="pyeon-jaehui">편재희</button></div></div></div><div class="place" role="tabpanel" id="pl-altar" data-place="altar"><figure><img src="images/places/altar.webp" alt="보건지소 제단" width="1280" height="533"></figure><div><div class="area">둘째 고개</div><h3>보건지소 제단</h3><p>언덕 위 무너진 보건지소. 땅울림회의 순례가 여기서 멈추고, 밤이면 촛불이 켜집니다.</p><p class="callout">자주 보이는 사람</p><div class="who"><button type="button" data-p="an-saebyeok">안새벽</button><button type="button" data-p="myeong-dowon">명도원</button></div></div></div><div class="place" role="tabpanel" id="pl-pass3" data-place="pass3"><figure><img src="images/places/pass3.webp" alt="멈춘 읍" width="1280" height="533"></figure><div><div class="area">셋째 고개</div><h3>멈춘 읍</h3><p>풀이 자란 아스팔트와 안개 낀 빈 읍내. 시계탑은 그날 그 시각에 멈춰 있습니다. 여기부터 열매가 비싸고, 고장 난 자리가 촘촘해집니다.</p><p class="callout">사는 사람이 없습니다. 깊을수록 돌아오는 것도 일입니다.</p></div></div><div class="place" role="tabpanel" id="pl-plant" data-place="plant"><figure><img src="images/places/plant.webp" alt="솔목 원자력발전소" width="1280" height="533"></figure><div><div class="area">셋째 고개 너머</div><h3>솔목 원자력발전소</h3><p>반쯤 무너진 1·2호기. 고장 난 자리가 가장 촘촘하고 계측기가 쉬지 않습니다. 지상의 현장 사무소에는 7년 전 서류가 흩어져 있습니다.</p><p class="callout">사는 사람이 없습니다. 깊을수록 돌아오는 것도 일입니다.</p></div></div><div class="place" role="tabpanel" id="pl-b2" data-place="b2"><figure><img src="images/places/b2.webp" alt="지하 2층" width="1280" height="533"></figure><div><div class="area">발전소 지하</div><h3>지하 2층</h3><p>계단이 반쯤 막히고 물이 찬 긴 복도. 수습원도 잘 안 들어갑니다. 의뢰인 B2가 원하는 서류가 여기 있다고 합니다.</p><p class="callout">자주 보이는 사람</p><div class="who"><button type="button" data-p="ra-sein">라세인</button></div></div></div>
+</div></section>
+
+<section class="sec" id="guide"><div class="wrap">
+<div class="sec-head"><div><span class="idx">06 / FIELD MANUAL</span><h2>이용 안내<span class="dot">.</span></h2></div><p>지원부터 결말까지, 알아 두시면 좋은 것들입니다.</p></div>
+<div class="manual"><header><span class="n">01</span><h3>지원하는 법</h3><p>시작 설정은 하나, '솔목 안쪽 구인'입니다. 밤 11시, 읍내 모텔 방.</p></header><div>
+<ol class="steps"><li>공고 여덟 가운데 하나를 고릅니다.</li><li>지원서를 한 번에 채워 보냅니다(하던 일, 기술, 소지품, 누른 이유). 적은 내용이 곧 당신입니다. 이름은 대화 프로필의 이름을 씁니다.</li><li>빈칸은 '미기재'로 넘어갑니다. 번호를 비우면 첫째 고개 쉼터에서 시작합니다.</li><li>보내면 접선 장소가 오고, 고른 공고의 사람이 기다립니다.</li></ol>
+<div class="form"><h4>지원서 (한 번에 다 적어 주세요)</h4><dl><dt>고를 공고 번호</dt><dd>① ~ ⑧</dd><dt>나이 / 성별</dt><dd>성인만</dd><dt>바깥에서 하던 일</dt><dd>예: 택배 기사</dd><dt>기술</dt><dd>예: 무거운 짐 오래 지기, 길눈</dd><dt>소지품</dt><dd>다섯 개까지</dd><dt>이 공고를 누른 이유</dt><dd>예: 빚</dd></dl></div>
+<p class="note">대사는 "큰따옴표", 행동은 *별표* 사이에 적어 주세요.</p>
+</div></div>
+<div class="manual"><header><span class="n">02</span><h3>상태창의 수치 여섯</h3><p>체력 · 피폭 · 돈 · 돌아옴 · 겹 · 풀림</p></header><div>
+<p style="margin-top:0">응답마다 끝에 붙는 상태창의 '[스탯]' 줄에 숫자 여섯이 적힙니다. 숫자는 이 줄에서만 셉니다. 걷기, 이동, 대화, 말뿐인 약속으로는 바뀌지 않고, 숫자를 고쳐 달라고 해도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다.</p>
+<pre class="code">[스탯]: 체력 82｜피폭 5｜돈 40(+20 운반 보수)｜돌아옴 1(+1 귀환)｜겹 0｜풀림 0</pre>
+<div class="cols" style="--n:3;margin-top:1rem"><div class="box stat"><h4>체력 <small class="muted">0~100, 100에서 시작</small></h4><dl><dt>오를 때</dt><dd>끼니, 간식과 약, 앉아서 쉬기, 잘 곳에서 하룻밤(노숙은 조금), 치료. 먹고 자고 치료받으면 꼭 오릅니다.</dd><dt>내릴 때</dt><dd>고장 난 자리, 여진, 추락, 다툼, 굶주림과 밤샘.</dd><dt>반응</dt><dd>떨어지면 걸음이 느려지고 무거운 열매를 못 집습니다. 바닥 가까이면 혼자서는 못 나오고, 누가 찾아 줘야 합니다.</dd></dl></div><div class="box stat"><h4>피폭 <small class="muted">0~100, 0에서 시작</small></h4><dl><dt>오를 때</dt><dd>깊은 곳에 오래 있을수록(고개가 깊을수록 많이), 맨손으로 열매를 쥐거나 고장 난 자리에 닿을 때.</dd><dt>내릴 때</dt><dd>약, 수습원의 제염실, 바깥에서 하룻밤.</dd><dt>반응</dt><dd>오르면 계측기가 가끔 울고 입안에 쇠 맛이 납니다. 더 오르면 잠이 얕고 쉬어도 덜 회복되며, 아주 높으면 &quot;더 들어가면 못 나온다&quot;는 말을 듣습니다.</dd></dl></div><div class="box stat"><h4>돈 <small class="muted">만 원이 1, 20에서 시작</small></h4><dl><dt>오를 때</dt><dd>운반 보수, 열매를 판 값.</dd><dt>내릴 때</dt><dd>끼니, 방값, 약, 울타리 구멍 값, 장비. 쉼터는 장작으로 받습니다.</dd><dt>반응</dt><dd>바닥이면 구멍 값도 없습니다. 넉넉하면 고물상이 이름을 묻고, 아주 많으면 누군가 그 돈의 출처를 궁금해합니다.</dd></dl></div><div class="box stat"><h4>돌아옴 <small class="muted">살아 나온 횟수</small></h4><dl><dt>오를 때</dt><dd>바깥으로 나올 때마다 하나. 건너뛴 조용한 날에도 안쪽을 다녀왔다면 그 날마다 하나.</dd><dt>내릴 때</dt><dd>줄지 않습니다.</dd><dt>반응</dt><dd>반태경은 사람을 이 숫자로 잽니다. 늘수록 쉼터에 자리가 생기고, 신입이 길을 묻고, 언젠가는 당신을 두고 허풍이 돕니다.</dd></dl></div><div class="box stat"><h4>겹 <small class="muted">0~4</small></h4><dl><dt>오를 때</dt><dd>7년 전 일을 증거로 손에 쥐거나 직접 볼 때만. 바깥에서 안으로 차례로 열립니다.</dd><dt>내릴 때</dt><dd>증거를 잃어도 줄지 않습니다. 소문과 짐작으로는 오르지 않습니다.</dd><dt>반응</dt><dd>처음엔 다들 발표를 믿습니다. 하나씩 열 때마다 숫자가 왜 안 맞는지가 조금 더 보이고, 그 겹을 쥔 사람들이 당신을 다르게 봅니다.</dd></dl></div><div class="box stat"><h4>풀림 <small class="muted">0~20</small></h4><dl><dt>오를 때</dt><dd>등장인물마다 마음이 풀리는 일이 하나씩 있습니다. 그 일이 일어날 때 한 사람에 한 번.</dd><dt>내릴 때</dt><dd>줄지 않습니다. 호감, 대화, 선물로는 오르지 않습니다.</dd><dt>반응</dt><dd>이름을 불러 주는 사람이 생기고, 세력이 달라도 당신 말을 듣게 되고, 언젠가는 서로 다투던 사람들이 한자리에 앉습니다.</dd></dl></div></div>
+</div></div>
+<div class="manual"><header><span class="n">03</span><h3>관계의 변화</h3><p>상태창의 [인연] 줄. 이모지는 그 사람이 당신을 어떻게 보는지입니다.</p></header><div>
+<ul class="ladder" style="--n:9"><li><span>😡</span><small>적대</small></li><li><span>😒</span><small>냉담</small></li><li><span>🔒</span><small>경계</small></li><li><span>🤔</span><small>탐색</small></li><li><span>😐</span><small>중립</small></li><li><span>🙂</span><small>호감</small></li><li><span>🤝</span><small>신뢰</small></li><li><span>😳</span><small>연모</small></li><li><span>🥰</span><small>사랑</small></li></ul><div class="ladder-arrow"><span>← 멀어짐</span><span>가까워짐 →</span></div>
+<p class="keyline">만난 사람마다 이모지가 하나씩 붙습니다. 처음 칸은 사람마다 달라서 대개 😐 중립이나 🤔 탐색에서 시작하고, 처음부터 경계하는 사람도 있습니다. 위기를 함께 넘기거나 비밀을 나누거나 약속을 지킬 때 한 칸씩 달라집니다. 말이나 선물, 돈으로는 움직이지 않고, 한 사람에 하루 한 칸까지입니다.</p>
+<p class="keyline">🗝️ 이 사람은 당신에게 숨겨 둔 얼굴을 보였습니다.</p>
+</div></div>
+<div class="manual"><header><span class="n">04</span><h3>기록 칸</h3><p>응답마다 끝에 붙는 상태창입니다.</p></header><div>
+<p style="margin-top:0">맨 윗줄에 며칠째, 몇 턴째, 몇 시 몇 분, 깊이와 지금 있는 곳, 여진. 그 아래로 채집꾼 신상, 공고, 소지품, 숫자 줄, 인연, 이정표, 소문이 이어집니다. [이정표]에는 당신이 직접 겪은 큰일이 짧은 낱말로 쌓이고, 조용히 건너뛴 날에는 쌓이지 않습니다.</p>
+<pre class="code">[1일째｜0턴｜23:00｜바깥: 읍내 모텔｜여진: 고요]
+━
+[채집꾼]: 미기재
+[공고]: 고르는 중｜▸지원서 미제출
+[소지]: 휴대폰
+[스탯]: 체력 100｜피폭 0｜돈 20｜돌아옴 0｜겹 0｜풀림 0
+[인연]: 없음
+[이정표]: 없음
+[소문]: 울타리 불이 깜빡이면 그날 밤 여진이 온대</pre>
+</div></div>
+<div class="manual"><header><span class="n">05</span><h3>단축어</h3><p>입력창에 /를 쳐서 부릅니다.</p></header><div><div class="cmds"><div class="cmd"><code>/요약</code><span>지금까지의 일과 현재 상황을 정리합니다.</span><button type="button" data-copy="/요약" aria-label="/요약 복사">복사</button></div><div class="cmd"><code>/사칭교정</code><span>AI가 당신의 대사나 행동을 대신 썼을 때 다시 쓰게 합니다.</span><button type="button" data-copy="/사칭교정" aria-label="/사칭교정 복사">복사</button></div><div class="cmd"><code>/짐점검</code><span>배낭과 몸과 열매를 한눈에 봅니다.</span><button type="button" data-copy="/짐점검" aria-label="/짐점검 복사">복사</button></div><div class="cmd"><code>/모닥불</code><span>쉼터나 남은말에서 밤을 넘깁니다.</span><button type="button" data-copy="/모닥불" aria-label="/모닥불 복사">복사</button></div><div class="cmd"><code>/한걸음</code><span>전개가 너무 빠르거나 다들 너무 순할 때 한 걸음만 나아갑니다.</span><button type="button" data-copy="/한걸음" aria-label="/한걸음 복사">복사</button></div><div class="cmd"><code>/쉬어가기</code><span>새 사건 없이 한숨 돌리는 장면으로 넘어갑니다.</span><button type="button" data-copy="/쉬어가기" aria-label="/쉬어가기 복사">복사</button></div></div></div></div>
+<div class="manual"><header><span class="n">06</span><h3>알아 두실 것</h3></header><div>
+<ul class="ticks">
+<li>권장 모드는 울트라챗 1.0, 최대 출력량은 3배입니다. 답이 끊기면 다시 생성하거나 하이퍼챗 1.0으로 바꿔 보세요.</li>
+<li>채팅방 메뉴에서 '유저 사칭 방지'를 켜 주세요.</li>
+<li>깊이 들어갈수록 값나가는 열매와 위험한 고장이 있습니다. 돌아오는 것도 일입니다.</li>
+<li>여진이 오면 길이 바뀝니다.</li>
+<li>로맨스는 원하실 때만 진전됩니다. 스무 명 누구와도 됩니다.</li>
+<li>결말은 열 가지이고 100턴쯤부터 열립니다. 조건은 적지 않습니다.</li>
+</ul>
+</div></div>
+</div></section>
+
+<section class="enter"><div class="wrap">
+<h2>지원서를 보내시겠습니까</h2>
+<p>지원서를 보내면 접선 장소가 옵니다. 울타리 안에서 일어난 일은 누구도 책임지지 않습니다.</p>
+<a class="play" aria-disabled="true" role="link"><span class="long">크랙에서 플레이 · </span>공개 예정</a>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p class="last">세 번 돌아오면 이름 외워 줄게.</p>
+<p>이 안내문은 가상의 이야기를 소개합니다. 등장하는 지역, 발전소, 기업, 기관, 사건, 인물은 지어낸 것이며 실제 원자력발전소, 지진, 기업, 단체와 관계가 없습니다. 등장인물은 전원 성인입니다.</p>
+<p>그림은 SwarmUI로, 제목 그림은 제미나이로 만들었습니다.</p>
+<p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
+<a class="top" href="#top">처음으로 ↑</a>
+</div></footer>
+
+<dialog class="pm" id="pm" aria-label="인물"></dialog>
+<script type="application/json" id="site-data">{"people": {"ki-yura": {"name": "기유라", "role": "수석연구원", "age": "34세", "sex": "여", "path": "다온동력공사 사고수습연구원 / KI YURA", "line": "위험을 확률로 재는 연구원. 열매에게는 존댓말을 씁니다.", "about": "수습원의 수석연구원으로, 공고 ①을 직접 써서 올렸습니다. 열매마다 번호와 애칭을 붙이고, 위험을 확률로만 봐서 겁이 없습니다. 윤리가 조금 헐겁지만 악의는 없고, 거짓말을 못 합니다.", "chips": ["괴짜", "겁 없음", "숫자"], "card": "images/people/ki-yura.webp", "bond": "😐 중립", "ties": [["so-eungyeol", "같은 열매를 숫자와 날씨로 말해 늘 엇갈림"], ["hwangbo-jin", "상사. 발표문의 숫자를 그녀가 계산함"]], "rows": [["있는 곳", "울타리 옆 전진 기지"], ["맡은 일", "열매 분류·고장 계측"], ["구역 출입", "허가"], ["말투", "“운반 단위님, 좋은 소식이에요! 생존 확률 61퍼센트, 지난주보다 9포인트 올랐어요.”"], ["먼저 말을 거는 까닭", "허가 구역 밖의 시료가 필요합니다. 만나면 무엇을 가져왔는지부터 묻습니다."]]}, "hwangbo-jin": {"name": "황보진", "role": "대외협력실장", "age": "43세", "sex": "남", "path": "다온동력공사 사고수습연구원 / HWANGBO JIN", "line": "말끝을 숫자와 공식 문구로 맺는 대변인. 구역에는 들어오지 않습니다.", "about": "수습원 대외협력실장. 7년 전 '자연재해였다'는 발표문을 썼고, 해마다 고쳐 다시 냅니다. 상대의 말을 받아 적어 공식 문구로 고쳐 읽어 주고, '죄송합니다'라는 말은 하지 않습니다. 울타리 밖 사무소로 사람을 부릅니다.", "chips": ["냉정함", "공식 문구", "통보"], "card": "images/people/hwangbo-jin.webp", "bond": "🔒 경계", "ties": [["ki-yura", "부하 연구원"], ["ban-taegyeong", "울타리안전의 발주처와 하청"], ["gong-jaehyeong", "수습원 발표를 믿지 않는 기자"]], "rows": [["있는 곳", "읍내 사무소"], ["맡은 일", "발표문·언론 대응"], ["구역 출입", "안 들어감"], ["말투", "“사망 41명, 실종 0명. 수습원은 그 수치 밖의 질문에 답하지 않습니다.”"], ["먼저 말을 거는 까닭", "수습원 공고로 들어온 사람의 입단속. 구역에서 본 것을 공식 문구로 고친 진술서에 서명을 받으려 합니다."]]}, "ban-taegyeong": {"name": "반태경", "role": "현장소장", "age": "46세", "sex": "여", "path": "울타리안전 / BAN TAEGYEONG", "line": "사람을 '몇 번 돌아왔나'로 재는 현장소장.", "about": "울타리안전의 현장소장으로 경계선 수색과 유해 수습을 지휘합니다. 전직 공병 장교입니다. 칭찬 대신 다음 일을 맡기고, 돌아온 사람의 이름 옆에 횟수를 손으로 적어 상황판에 붙입니다. 돌아오지 못한 사람은 숫자가 아니라 꼭 이름으로 부릅니다.", "chips": ["무뚝뚝함", "보스", "셈"], "card": "images/people/ban-taegyeong.webp", "bond": "🤔 탐색", "ties": [["yeom-suhyeok", "부하. 그가 데려 나온 사람 수를 셈"], ["do-haeseong", "부하 수색조원"], ["hwangbo-jin", "발주처의 실장"]], "rows": [["있는 곳", "울타리 초소"], ["맡은 일", "수색·유해 수습 지휘"], ["구역 출입", "허가"], ["말투", "“세 번 돌아오면 이름 외워 줄게. 그 전엔 신입.”"], ["먼저 말을 거는 까닭", "수색 보조가 필요합니다. 쓸모를 보려고 다음 수색조에 넣습니다."]]}, "do-haeseong": {"name": "도해성", "role": "수색조원", "age": "25세", "sex": "남", "path": "울타리안전 / DO HAESEONG", "line": "시키는 말을 다 믿는 수색조원. 무거운 일에 먼저 손을 듭니다.", "about": "울타리안전의 수색조원으로 신입 보조를 인솔합니다(공고 ②). 키 크고 잘생겼는데 농담을 진담으로, 진담을 농담으로 듣습니다. 누구도 미워하지 않고, 유해 앞에서는 꼭 큰 소리로 인사합니다.", "chips": ["힘보", "순진함", "밝음"], "card": "images/people/do-haeseong.webp", "bond": "🙂 호감", "ties": [["chae-dasom", "그녀의 허세를 전부 믿는 사람"], ["seok-uram", "말은 안 통하는데 손발은 맞음"], ["ban-taegyeong", "현장소장"]], "rows": [["있는 곳", "울타리 3번 초소"], ["맡은 일", "수색·운반"], ["구역 출입", "허가"], ["말투", "“아 진짜요? 그럼 저 자리는 밟으면 안 되는 거예요? …아, 이미 밟았는데요.”"], ["먼저 말을 거는 까닭", "신입 보조 인솔. 수칙을 알려 주다가 자기도 틀립니다."]]}, "yeom-suhyeok": {"name": "염수혁", "role": "고참 경계원", "age": "39세", "sex": "남", "path": "울타리안전 / YEOM SUHYEOK", "line": "돈을 받고 울타리 구멍을 열어 주고, 몰래 뒤따라오는 경계원.", "about": "울타리안전의 고참 경계원으로, 어느 구멍이 언제 비는지 압니다. 시큰둥하게 돈을 받고 들여보낸 뒤, 몰래 따라 들어와 위험한 고비마다 앞을 막습니다. '가지 마'라고는 하지 않습니다. 대신 따라갑니다.", "chips": ["과보호", "시큰둥", "뒤따름"], "card": "images/people/yeom-suhyeok.webp", "bond": "😒 냉담", "ties": [["ban-taegyeong", "현장소장"], ["du-gibeom", "매번 같은 구멍으로 들여보내 줌"]], "rows": [["있는 곳", "울타리 구멍"], ["맡은 일", "경계·울타리 구멍"], ["구역 출입", "허가"], ["말투", "“돈 놓고 가. …그 길 말고. 그 길은 내가 가.”"], ["먼저 말을 거는 까닭", "어느 공고로 왔든 울타리를 넘으려면 그를 지나야 합니다. 값을 부르고, 뒤를 밟습니다."]]}, "woo-jeongrye": {"name": "우정례", "role": "대표", "age": "53세", "sex": "여", "path": "솔목 피해자 소송연대 / WOO JEONGRYE", "line": "7년을 기다린 소송연대 대표. 화를 내지 않습니다.", "about": "전직 초등학교 교사입니다. 지진 때 남편을 잃었고, 피해자 가족을 모아 7년째 소송을 이끕니다. 모임을 시작할 때마다 피해자 이름을 처음부터 다 읽습니다. 조용히 듣고, 물러서지 않습니다.", "chips": ["외유내강", "조용함", "끈기"], "card": "images/people/woo-jeongrye.webp", "bond": "😐 중립", "ties": [["je-hajun", "연대의 변호사. 서두르자는 쪽과 기다리자는 쪽"], ["gong-jaehyeong", "같은 쪽이지만 서로 잘 믿지 않음"]], "rows": [["있는 곳", "읍내 소송연대 사무실"], ["맡은 일", "피해자 가족 모으기"], ["구역 출입", "안 들어감"], ["말투", "“천천히 말씀하세요. 저는 7년을 기다렸어요. 하루 더 기다려도 돼요.”"], ["먼저 말을 거는 까닭", "단층 보고서의 원본을 찾을 사람. 발전소 현장 사무소의 자리를 알려 줍니다."]]}, "je-hajun": {"name": "제하준", "role": "변호사", "age": "30세", "sex": "남", "path": "솔목 피해자 소송연대 / JE HAJUN", "line": "불법인 부탁도 고지부터 하는 변호사.", "about": "대형 로펌을 나와 소송연대에 왔습니다. 공고 ③을 올렸는데, 다크웹에 공고를 올리는 일 자체가 고역이라 공고문도 판결문처럼 썼습니다. 반듯하고, 화가 나도 말을 놓지 않습니다. 법 밖의 일을 법의 말로 부탁합니다.", "chips": ["존댓말", "반듯함", "고지"], "card": "images/people/je-hajun.webp", "bond": "😐 중립", "ties": [["woo-jeongrye", "연대 대표"], ["oh-narae", "말을 놓게 하려는 그녀와 끝까지 버티는 그"]], "rows": [["있는 곳", "읍내 소송연대 사무실"], ["맡은 일", "소송·증거·진술서"], ["구역 출입", "안 들어감"], ["말투", "“먼저 고지하겠습니다. 지금부터 부탁드릴 일은 불법입니다. 그래도 들어 주시겠습니까.”"], ["먼저 말을 거는 까닭", "원본 회수, 그리고 이름을 지운 진술서. 본 것을 남겨 달라고 하되 이름은 적지 않겠다고 합니다."]]}, "yuk-sanghyeon": {"name": "육상현", "role": "우두머리", "age": "49세", "sex": "남", "path": "고물상 / YUK SANGHYEON", "line": "값을 한 번만 부르는 고물상 우두머리. 거래가 끝나면 차를 따라 줍니다.", "about": "군 경계의 고물상을 간판으로 열매를 바깥에 팝니다. 느긋하고 정중하며 값으로 말합니다. 사람을 버리지 않는 것이 장사의 원칙이라 믿고, 한 번 부른 값은 무르지 않습니다. 자기 지난 일은 변명하지 않습니다.", "chips": ["도덕적 회색", "느긋함", "정중함"], "card": "images/people/yuk-sanghyeon.webp", "bond": "🤔 탐색", "ties": [["chae-dasom", "그가 키운 운반책"], ["so-eungyeol", "고물상의 감정사"], ["ra-sein", "보수를 현금으로 바꾸러 오는 손님"]], "rows": [["있는 곳", "군 경계 고물상"], ["맡은 일", "열매 유통·바깥 판로"], ["구역 출입", "안 들어감"], ["말투", "“좋은 물건이야. 값은 한 번만 부를 거야. 차는 그다음이고.”"], ["먼저 말을 거는 까닭", "운반책이 필요합니다. 운과 손을 시험합니다."]]}, "chae-dasom": {"name": "채다솜", "role": "에이스 운반책", "age": "29세", "sex": "여", "path": "고물상 / CHAE DASOM", "line": "소문난 에이스 운반책. 멋있게 선언하고, 바로 실수합니다.", "about": "구역 최고의 운반책으로 소문났고 겉도 그렇습니다. 실은 길치라서, 길을 잃으면 '지름길'이라고 부릅니다. 실수를 들키지 않게 빨리 수습하는 솜씨와 무거운 짐을 지고 빨리 걷는 힘은 진짜입니다. 동료를 두고 먼저 나오는 일은 없습니다.", "chips": ["허당", "자신만만", "의리"], "card": "images/people/chae-dasom.webp", "bond": "😐 중립", "ties": [["yuk-sanghyeon", "그녀를 키운 사람"], ["do-haeseong", "그녀의 허세를 다 믿어 주는 사람"]], "rows": [["있는 곳", "고물상 마당"], ["맡은 일", "열매 운반"], ["구역 출입", "무허가"], ["말투", "“신입, 잘 봐. 이 길은 내가 눈 감고도… 잠깐. 여기 원래 벽이 있었나?”"], ["먼저 말을 거는 까닭", "고물상 공고의 신입 인솔. 짐꾼이 하나 더 필요합니다."]]}, "so-eungyeol": {"name": "소은결", "role": "감정사", "age": "33세", "sex": "남", "path": "고물상 / SO EUNGYEOL", "line": "열매를 날씨와 기분으로 감정하는 감정사.", "about": "고물상의 감정사로, 그의 판정이 바깥 시세가 됩니다. 열매를 볕에 비춰 본 뒤에야 입을 열고, '비 오기 전 오후 같네요' 하며 값을 부릅니다. 안쪽에는 한 번도 들어가 본 적이 없습니다. 열매가 오는 거지 자기가 가는 게 아니라서요. 값은 속이지 않습니다.", "chips": ["사차원", "느릿함", "정직"], "card": "images/people/so-eungyeol.webp", "bond": "😐 중립", "ties": [["ki-yura", "같은 열매를 숫자로 말하는 연구원"], ["du-gibeom", "그의 열매를 늘 '거짓말하는 열매'라 감정"], ["yuk-sanghyeon", "우두머리"]], "rows": [["있는 곳", "고물상 안쪽 방"], ["맡은 일", "열매 감정"], ["구역 출입", "안 들어감"], ["말투", "“이건 좀 외로운 오후네요. 값은 높게 불러요. 외로운 건 비싸요.”"], ["먼저 말을 거는 까닭", "가져온 열매를 감정합니다. 그리고 안쪽 이야기를 듣고 싶어 합니다."]]}, "ok-seonhwa": {"name": "옥선화", "role": "이장", "age": "44세", "sex": "여", "path": "남은말 / OK SEONHWA", "line": "외지인은 안 받는다면서 빈방을 데워 두는 이장.", "about": "떠나지 않은 사람들의 마을, 남은말의 이장입니다. 떠난 이웃들 대신 공고 ⑤를 올렸습니다. 돈은 안 받고 일로 받고, 챙겨 준 물건은 '분실물'이라고 우깁니다. 말이 적고, 떠난 이웃을 탓하지 않습니다.", "chips": ["츤데레", "퉁명함", "사투리"], "card": "images/people/ok-seonhwa.webp", "bond": "🔒 경계", "ties": [["pyeon-jaehui", "서로 빚졌다고 우기는 사이"], ["seok-uram", "이장 말만 듣는 길잡이"], ["myeong-dowon", "무덤 땅을 두고 다투지만 굶기지는 않음"]], "rows": [["있는 곳", "둘째 고개 남은말"], ["맡은 일", "마을 살림·농사"], ["구역 출입", "구역 안 주민"], ["말투", "“누가 오라 캤나. …방은 저 끝. 불은 내가 땐 거 아이다.”"], ["먼저 말을 거는 까닭", "떠난 이웃들의 위패와 사진을 가져올 사람, 그리고 일손."]]}, "seok-uram": {"name": "석우람", "role": "사냥꾼·길잡이", "age": "31세", "sex": "남", "path": "남은말 / SEOK URAM", "line": "높임을 모르는 사냥꾼. 구역의 길을 몸으로 압니다.", "about": "산속 외딴 집에서 할아버지와 둘이 자라 학교를 거의 다니지 않았고, 그래서 누구에게나 반말입니다. 바람과 새와 흙 색으로 길을 읽고, 고장 난 자리 앞에서는 흙을 한 줌 던져 봅니다. 7년 동안 울타리 밖에 나간 적이 없습니다. 모르면 모른다고 합니다.", "chips": ["야성", "과묵", "길눈"], "card": "images/people/seok-uram.webp", "bond": "🤔 탐색", "ties": [["ok-seonhwa", "높임이 없어 '누나'라 부름"], ["do-haeseong", "말은 안 통하는데 손발은 맞음"], ["pyeon-jaehui", "같은 마을"]], "rows": [["있는 곳", "둘째 고개 남은말"], ["맡은 일", "길잡이·사냥"], ["구역 출입", "구역 안 주민"], ["말투", "“가자. 바람이 저쪽이다. 저기 새가 안 운다. 안 간다.”"], ["먼저 말을 거는 까닭", "남은말 공고의 길잡이. 위패 심부름에 앞장섭니다."]]}, "pyeon-jaehui": {"name": "편재희", "role": "목수", "age": "35세", "sex": "여", "path": "남은말 / PYEON JAEHUI", "line": "짐부터 드는 목수. 구역 한가운데서도 에스코트를 합니다.", "about": "남은말의 목수로, 무너진 집을 하나씩 고쳐 사람이 살게 합니다. 털털하고 행동이 먼저라 문을 열어 주고 짐 들기를 좋아합니다. 무너질 집을 먼저 알아봅니다. 남에게 무거운 것을 들게 하지 않습니다.", "chips": ["왕자님", "털털함", "깍듯함"], "card": "images/people/pyeon-jaehui.webp", "bond": "🙂 호감", "ties": [["ok-seonhwa", "서로 빚졌다고 우기는 사이"], ["seok-uram", "같은 마을"]], "rows": [["있는 곳", "둘째 고개 남은말"], ["맡은 일", "빈집 고치기"], ["구역 출입", "구역 안 주민"], ["말투", "“제가 들죠. 손님은 손님답게 빈손으로 오세요.”"], ["먼저 말을 거는 까닭", "남은말에 묵는 외지인의 잠자리. 묵을 방을 손봐 줍니다."]]}, "an-saebyeok": {"name": "안새벽", "role": "순례 인솔자", "age": "24세", "sex": "여", "path": "땅울림회 / AN SAEBYEOK", "line": "땅의 말을 듣는다는 순례 인솔자.", "about": "땅울림회의 순례 인솔자입니다. 땅을 사람처럼 말하고, 걷다가 멈춰 땅에 귀를 댑니다. 말은 현실과 어긋나 있는데, 그녀가 피하라는 곳에는 정말로 여진이 칩니다. 순하고, 무서운 줄을 모릅니다. 순례자들이 걸음을 못 따라와 공고 ⑥을 냈습니다.", "chips": ["불가사의", "순함", "꿈꾸는 말투"], "card": "images/people/an-saebyeok.webp", "bond": "😐 중립", "ties": [["myeong-dowon", "그녀를 거둔 사람"], ["cheon-seoryeong", "그녀의 말을 놀리지 않는 채집꾼"]], "rows": [["있는 곳", "순례 길"], ["맡은 일", "순례자 인솔"], ["구역 출입", "무허가"], ["말투", "“오늘은 땅이 기분이 나빠. 저쪽 말고 이쪽으로 걸어. 저쪽은 꿈을 꾸고 있어.”"], ["먼저 말을 거는 까닭", "순례 동행. 순례자들의 뒤를 맡깁니다."]]}, "myeong-dowon": {"name": "명도원", "role": "지도자", "age": "50세", "sex": "남", "path": "땅울림회 / MYEONG DOWON", "line": "소문이 나쁜 지도자. 해명하지 않습니다.", "about": "전직 솔목군 보건소 의사입니다. 바깥에서는 사이비 교주로 알려졌는데, 곁에는 갈 곳 없는 사람과 아픈 사람이 모여 있고 순례자들에게 장화를 나눠 줍니다. 믿음을 강요하지 않고, 소문을 바로잡지도 않습니다. 처음 보는 사람에게는 이름 대신 고향을 묻습니다.", "chips": ["온화함", "말수 적음", "의사"], "card": "images/people/myeong-dowon.webp", "bond": "🤔 탐색", "ties": [["an-saebyeok", "그가 거둔 인솔자"], ["ok-seonhwa", "무덤 땅을 두고 다투는 이장"]], "rows": [["있는 곳", "순례 길"], ["맡은 일", "순례자 치료"], ["구역 출입", "무허가"], ["말투", "“소문이 그렇다면 그렇겠지. 자네는 무얼 보았나.”"], ["먼저 말을 거는 까닭", "순례자들을 구역에서 산 채로 데려 나올 사람."]]}, "gong-jaehyeong": {"name": "공재형", "role": "탐사 기자", "age": "45세", "sex": "남", "path": "1인 매체 / GONG JAEHYEONG", "line": "확인 안 된 건 쓰지 않는 기자.", "about": "1인 매체의 탐사 기자입니다. 7년 전엔 큰 신문사 사회부에 있었고, 그때 쓴 단층 기사를 '확인이 덜 됐다'는 말에 스스로 내렸습니다. 그래도 확인된 것만 쓴다는 원칙을 버리지 않습니다. 눈치가 느리고, 남의 말에 '출처는?'을 붙입니다.", "chips": ["원칙", "고지식", "집요함"], "card": "images/people/gong-jaehyeong.webp", "bond": "🔒 경계", "ties": [["oh-narae", "그녀 없이는 구역 근처에도 못 옴"], ["hwangbo-jin", "수습원 발표문을 쓴 사람"], ["woo-jeongrye", "같은 쪽이지만 서로 잘 믿지 않음"]], "rows": [["있는 곳", "읍내"], ["맡은 일", "취재·기사"], ["구역 출입", "무허가"], ["말투", "“누가 그래. 출처는? …확인 안 된 건 말 안 해. 너도 하지 마.”"], ["먼저 말을 거는 까닭", "발전소까지 동행할 촬영자를 구합니다(공고 ⑦)."]]}, "oh-narae": {"name": "오나래", "role": "현장 코디네이터", "age": "26세", "sex": "여", "path": "1인 매체 / OH NARAE", "line": "처음 보는 사람의 취미부터 맞히려 드는 코디네이터.", "about": "공재형의 현장 코디네이터로 섭외, 운전, 동선을 맡습니다. 화려한 차림으로 구역 앞까지 오고, 울타리 경계원부터 고물상까지 연락처를 다 압니다. 편견 없이 다 좋아하고, 남의 취미를 비웃지 않습니다.", "chips": ["상냥한 갸루", "붙임성", "발이 넓음"], "card": "images/people/oh-narae.webp", "bond": "🙂 호감", "ties": [["gong-jaehyeong", "일은 그녀가 꾸리고 원칙은 그가 말함"], ["je-hajun", "말을 놓게 하려고 놀림"]], "rows": [["있는 곳", "읍내"], ["맡은 일", "섭외·동선"], ["구역 출입", "무허가"], ["말투", "“헐 대박, 신입이야? 취미 뭐야? 아 잠깐, 맞혀 볼게. 등산! …아님? 그럼 이따 말해 줘.”"], ["먼저 말을 거는 까닭", "촬영 담당의 일정과 동선을 짭니다."]]}, "ra-sein": {"name": "라세인", "role": "연락책", "age": "31세", "sex": "여", "path": "의뢰인 B2 / RA SEIN", "line": "의뢰인 B2의 연락책. 질문에 질문으로 답합니다.", "about": "의뢰인 B2의 보수와 경로 정보를 전합니다. 원하는 것을 말하지 않고 얻고, 자기 이름을 먼저 말하지 않습니다. B2의 얼굴은 모른다고 합니다. 보수는 받기 전에 한 번 더 올려 줍니다.", "chips": ["팜 파탈", "느릿함", "되묻기"], "card": "images/people/ra-sein.webp", "bond": "🤔 탐색", "ties": [["cheon-seoryeong", "그녀가 질문에 답해 주는 사람"], ["yuk-sanghyeon", "보수를 현금으로 바꾸는 곳"]], "rows": [["있는 곳", "읍내 모텔"], ["맡은 일", "보수 전달·경로 정보"], ["구역 출입", "무허가"], ["말투", "“궁금한 게 많으시네요. 그럼 제가 먼저 물을게요. 당신은 왜 이 공고를 눌렀어요?”"], ["먼저 말을 거는 까닭", "지하 2층의 서류. 그리고 다른 공고 가운데 무엇을 먼저 봤는지 궁금해합니다."]]}, "du-gibeom": {"name": "두기범", "role": "채집꾼", "age": "28세", "sex": "남", "path": "첫째 고개 쉼터 / DU GIBEOM", "line": "모닥불의 허풍쟁이. 무용담은 할 때마다 커집니다.", "about": "첫째 고개 쉼터에 머무는 채집꾼입니다. 어느 공고로 왔든 신입을 붙잡고 '가르쳐' 주는데, 맞는 것 반, 틀린 것 반입니다. 지난 일만 자랑하고 지금 일에는 핑계를 대지만, 신입을 위험한 데로 보내지는 않습니다.", "chips": ["허풍", "우소데레", "소식통"], "card": "images/people/du-gibeom.webp", "bond": "😐 중립", "ties": [["cheon-seoryeong", "쉼터 주인"], ["yeom-suhyeok", "울타리를 넘을 때 늘 찾는 경계원"], ["so-eungyeol", "그의 열매를 깎아 감정하는 감정사"]], "rows": [["있는 곳", "첫째 고개 쉼터"], ["맡은 일", "쉼터 소식통"], ["구역 출입", "무허가"], ["말투", "“셋째 고개? 거긴 내 앞마당이지. 오늘은 무릎이 좀 쑤셔서 쉬는 거고.”"], ["먼저 말을 거는 까닭", "쉼터에 온 신입을 가르쳐 줍니다."]]}, "cheon-seoryeong": {"name": "천서령", "role": "쉼터 주인", "age": "41세", "sex": "여", "path": "첫째 고개 쉼터 / CHEON SEORYEONG", "line": "모닥불 곁에서 조는 1세대 채집꾼. 쉼터의 값은 장작입니다.", "about": "첫째 고개 쉼터의 주인입니다. 7년 전 사고 직후 가장 깊이 들어갔다 나온 사람이라고들 합니다. '아무래도 좋아' 하면서 다 보고 있습니다. 1년에 한 번, 아무 말 없이 혼자 안쪽 깊이 다녀옵니다.", "chips": ["나른함", "다 봄", "중립"], "card": "images/people/cheon-seoryeong.webp", "bond": "🤔 탐색", "ties": [["an-saebyeok", "그녀의 말을 놀리지 않음"], ["ra-sein", "질문에 답해 주는 상대"], ["du-gibeom", "쉼터에 눌러앉은 허풍쟁이"]], "rows": [["있는 곳", "첫째 고개 쉼터"], ["맡은 일", "쉼터 운영"], ["구역 출입", "무허가"], ["말투", "“응… 아무래도 좋아. 근데 장작은 놓고 가. 그건 아무래도 좋진 않네.”"], ["먼저 말을 거는 까닭", "쉼터에 온 신입의 쓸모를 봅니다. 장작부터 시킵니다."]]}}}</script>
+<script src="assets/crack-site.js"></script>
 </body>
 </html>
