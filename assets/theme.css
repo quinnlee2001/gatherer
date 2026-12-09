@@ -1,0 +1,55 @@
+/* 신입채집꾼 theme.css: 출입 금지 구역의 구인 공고 (sinip_site.py가 만듦, 공통 CSS를 덮는다) */
+:root{
+  --bg:#0c0f14; --panel:#161b24; --panel2:#1d2430; --line:rgba(255,255,255,.12);
+  --text:#e6e9ef; --muted:#9aa3b1; --accent:#e08a3c; --accent-ink:#1a0f05; --accent2:#f2c14e;
+  --font-head:"Black Han Sans","Noto Sans KR",sans-serif;
+  --font-label:"Allerta Stencil","Noto Sans KR",sans-serif; --label-track:.14em;
+  --radius:4px; --btn-radius:2px; --chip-radius:2px;
+  --frame:1px solid rgba(224,138,60,.38);
+  --tape:repeating-linear-gradient(-45deg,#e08a3c 0 9px,#14171c 9px 18px);
+  --bg-art:repeating-linear-gradient(45deg,rgba(220,230,240,.028) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,rgba(220,230,240,.028) 0 1px,transparent 1px 26px);
+}
+/* 경고 테이프: 머리 띠 아래, 입장 절 위아래 */
+.topbar{border-bottom:0}
+.topbar::after{content:"";display:block;height:5px;background:var(--tape)}
+.enter{border:0;position:relative}
+.enter::before,.enter::after{content:"";position:absolute;left:0;right:0;height:8px;background:var(--tape)}
+.enter::before{top:0}.enter::after{bottom:0}
+/* 스텐실 꼬리표: 절 번호를 검은 판에 흰 스텐실로, 제목 앞은 테이프 조각 */
+.sec-head .idx{display:inline-block;padding:.2rem .6rem;background:#05070a;color:#f3ede2;border-left:4px solid var(--accent);letter-spacing:.2em}
+.sec-head h2::before{content:"";display:inline-block;width:.42em;height:.8em;margin-right:.32em;vertical-align:-.04em;background:var(--tape)}
+.eyebrow{color:var(--accent2)}
+.box .k,.manual>header .n{color:var(--accent2)}
+/* 출입증 같은 카드 테: 윗변의 색 띠와 오른쪽 위 PASS 꼬리표 */
+.pcard .ph{border-top:4px solid var(--accent)}
+.pcard .ph::after{content:"PASS";position:absolute;right:8px;top:8px;padding:.05rem .45rem;font-family:var(--font-label);font-size:.68rem;letter-spacing:.18em;background:#05070a;color:#f3ede2;border:1px solid var(--accent)}
+.pm .pic img{border-top:4px solid var(--accent)}
+.tag{border-color:rgba(224,138,60,.45)}
+/* 공고 판: 벽보와 압정 */
+.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+.board li{position:relative;display:grid;grid-template-columns:2.4rem 1fr auto;gap:.8rem;align-items:center;background:linear-gradient(180deg,#1c212a,#171b23);border:1px solid var(--line);border-radius:2px;padding:1.05rem 1rem .85rem;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.board li:nth-child(4n+1),.board li:nth-child(4n+4){transform:rotate(-.35deg)}
+.board li:nth-child(4n+2),.board li:nth-child(4n+3){transform:rotate(.35deg)}
+.board li::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd39a,#e08a3c 55%,#7a3f12);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+.board .no{font-family:var(--font-head);font-size:1.6rem;color:var(--accent);text-align:center}
+.board b{font-size:.92rem;color:var(--muted);font-weight:400}
+.board p{margin:.1rem 0 0;font-weight:700}
+.board .meet{display:flex;flex-direction:column;align-items:flex-end;min-height:44px;justify-content:center;padding:.2rem .7rem;border:1px dashed rgba(224,138,60,.55);border-radius:2px;background:var(--panel2);cursor:pointer;font-family:var(--font-head);font-size:1.05rem;text-align:right;line-height:1.25}
+.board .meet small,.board .meet span{font-family:var(--font-body);font-size:.72rem;color:var(--muted)}
+.board .meet:hover{border-style:solid;border-color:var(--accent)}
+/* 서식지: 지원서와 이용 안내 */
+.form{background:#11151b;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:2px;position:relative}
+.form h4{font-family:var(--font-head)}
+.form dd{border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:.15rem}
+.form::after{content:"양식 · 한 번에 제출";position:absolute;right:.8rem;top:.7rem;font-family:var(--font-label);font-size:.7rem;letter-spacing:.12em;color:var(--muted)}
+.manual{border-top:1px dashed rgba(255,255,255,.16)}
+.code{background:#07090c;border-color:rgba(224,138,60,.3)}
+.role-card pre{background:#11151b;border-left:3px solid var(--accent);border-radius:2px}
+.word h4,.stat h4{margin:0 0 .3rem;font-family:var(--font-head);font-weight:400;font-size:1.15rem;color:var(--text)}
+.word p{margin:0;font-size:.92rem;color:var(--muted)}
+.stat{border-top:3px solid var(--accent2)}
+.stat h4 small{font-family:var(--font-body);font-size:.78rem}
+.fac{border-top-width:4px}
+.role-card .say{margin:0;font-style:italic;color:var(--text)}
+@media (max-width:760px){.board{grid-template-columns:1fr}.board li{grid-template-columns:2rem 1fr}.board .meet{grid-column:1/-1;align-items:flex-start;text-align:left}.form::after{position:static;display:block;margin-bottom:.3rem}}
+@media (prefers-reduced-motion:reduce){.board li{transform:none}}
