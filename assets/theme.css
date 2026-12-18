@@ -53,3 +53,8 @@
 .role-card .say{margin:0;font-style:italic;color:var(--text)}
 @media (max-width:760px){.board{grid-template-columns:1fr}.board li{grid-template-columns:2rem 1fr}.board .meet{grid-column:1/-1;align-items:flex-start;text-align:left}.form::after{position:static;display:block;margin-bottom:.3rem}}
 @media (prefers-reduced-motion:reduce){.board li{transform:none}}
+
+/* 제목: images/title.webp가 있으면 그림, 없으면 글자(2026-12-19, 용병단 꼴) */
+#ttl{margin:.8rem 0 1.2rem;text-align:left;text-justify:none;word-break:keep-all;font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+#ttl .logo{display:block;margin:0}
+#ttl.has-logo .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
