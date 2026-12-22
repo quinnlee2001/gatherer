@@ -44,6 +44,7 @@
 .form::after{content:"양식 · 한 번에 제출";position:absolute;right:.8rem;top:.7rem;font-family:var(--font-label);font-size:.7rem;letter-spacing:.12em;color:var(--muted)}
 .manual{border-top:1px dashed rgba(255,255,255,.16)}
 .code{background:#07090c;border-color:rgba(224,138,60,.3)}
+.place{grid-template-columns:1fr}
 .role-card pre{background:#11151b;border-left:3px solid var(--accent);border-radius:2px}
 .word h4,.stat h4{margin:0 0 .3rem;font-family:var(--font-head);font-weight:400;font-size:1.15rem;color:var(--text)}
 .word p{margin:0;font-size:.92rem;color:var(--muted)}
